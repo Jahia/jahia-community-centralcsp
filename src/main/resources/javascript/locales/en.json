@@ -1,0 +1,173 @@
+{
+  "label": {
+    "menuEntry": "CentralCSP",
+    "apiKey": "API key",
+    "replaceApiKey": "Replace API key",
+    "clearApiKey": "Clear API key",
+    "workspaceId": "Workspace",
+    "applicationId": "Application",
+    "digestEnabled": "Enable digest",
+    "digestCronExpression": "Digest schedule (Quartz cron)",
+    "digestRecipients": "Digest recipients",
+    "removeRecipient": "{{email}}, remove recipient",
+    "webhookEnabled": "Enable webhook",
+    "webhookUrl": "Webhook URL",
+    "webhookSecret": "Webhook secret",
+    "replaceWebhookSecret": "Replace webhook secret",
+    "slackEnabled": "Enable Slack",
+    "slackWebhookUrl": "Slack Incoming Webhook URL",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "sendTest": "Send test",
+    "sending": "Sending…",
+    "sendTestAll": "Send test digest (all enabled)",
+    "resetCursor": "Reset cursor",
+    "resetting": "Resetting…",
+    "enable": "Enable",
+    "replace": "Replace",
+    "clear": "Clear",
+    "secretSet": "Set — press Replace to change",
+    "loadingWorkspaces": "Loading workspaces…",
+    "loadingApplications": "Loading applications…",
+    "opensInNewTab": "(opens in new tab)",
+    "channel": {
+      "email": "Email",
+      "webhook": "Webhook",
+      "slack": "Slack"
+    },
+    "apiKeyValidationStatus": {
+      "ok": "Validated",
+      "unauthorized": "Unauthorized — key rejected",
+      "unreachable": "Unreachable — API not responding",
+      "unvalidated": "Not yet validated"
+    }
+  },
+  "placeholder": {
+    "apiKey": "Paste a CentralCSP API key",
+    "recipient": "alice@example.com",
+    "webhookSecret": "Paste a new shared secret",
+    "selectWorkspace": "Select a workspace…",
+    "selectApplication": "Select an application…"
+  },
+  "section": {
+    "apiAccess": "API access",
+    "schedule": "Schedule",
+    "channels": "Channels",
+    "diagnostics": "Diagnostics"
+  },
+  "tab": {
+    "settings": "Settings",
+    "violations": "Violations",
+    "listLabel": "CentralCSP tabs"
+  },
+  "panel": {
+    "settingsHeading": "Settings — {{siteKey}}",
+    "violationsHeading": "Violations — {{siteKey}}",
+    "settingsIntro": "Connect this site to a CentralCSP application and choose how digests are delivered."
+  },
+  "channelStatus": {
+    "ok": "OK",
+    "failed": "Failed",
+    "neverRun": "Never run"
+  },
+  "hint": {
+    "saveValidApiKeyFirst": "Save a valid API key first to load workspaces.",
+    "webhookUrl": "HTTPS only — no private IPs (SSRF policy).",
+    "slackWebhookUrl": "Must start with https://hooks.slack.com/services/"
+  },
+  "cron": {
+    "hint": {
+      "dailyAt": "Every day at {{time}}",
+      "hourlyAt": "Every hour at minute {{minute}}",
+      "custom": "Custom schedule: {{expr}}",
+      "unparsable": "Could not interpret expression — server will validate."
+    }
+  },
+  "apiKey": {
+    "replaceAnnounce": "Editing API key. Type a new value and save.",
+    "replacedAnnounce": "API key updated."
+  },
+  "digest": {
+    "enabledAnnounce": "Digest enabled.",
+    "disabledAnnounce": "Digest disabled."
+  },
+  "recipients": {
+    "addedAnnounce": "{{value}} added.",
+    "removedAnnounce": "{{value}} removed.",
+    "duplicateAnnounce": "{{value}} already added.",
+    "invalidAnnounce": "Invalid email: {{value}}.",
+    "fallbackHint": "If empty, digest goes to {{fallback}}."
+  },
+  "applications": {
+    "loadedAnnounce": "Applications loaded — {{count}} items"
+  },
+  "violations": {
+    "loadingInitial": "Loading violations…",
+    "loadFailed": "Failed to load violations: {{msg}}",
+    "retry": "Retry",
+    "loadMore": "Load more",
+    "loading": "Loading…",
+    "loaded": "{{count}} more violations loaded, {{total}} total",
+    "endOfList": "End of list.",
+    "tableCaption": "CentralCSP violations for site {{siteKey}}",
+    "col": {
+      "createdAt": "Created",
+      "directive": "Directive",
+      "blockedURI": "Blocked URI",
+      "documentURI": "Document URI",
+      "browserName": "Browser"
+    },
+    "empty": {
+      "heading": "No data available",
+      "body": "Configure an API key and application to start collecting CSP violations.",
+      "cta": "Open settings"
+    },
+    "none": {
+      "heading": "No violations recorded yet",
+      "body": "Violations will appear here once CentralCSP reports them."
+    }
+  },
+  "success": {
+    "saved": "Settings saved.",
+    "testDigestSent": "Test digest dispatched.",
+    "cursorReset": "Cursor reset."
+  },
+  "cancel": "Changes discarded.",
+  "loading": "Loading…",
+  "errors": {
+    "noSite": "No site selected.",
+    "load": {
+      "failed": "Failed to load settings: {{msg}}"
+    },
+    "update": {
+      "failed": "Failed to save settings."
+    },
+    "apiKey": {
+      "invalid": "The API key was rejected by CentralCSP."
+    },
+    "cron": {
+      "invalid": "The cron expression is invalid or schedules runs less than 15 minutes apart.",
+      "required": "A cron expression is required."
+    },
+    "recipients": {
+      "invalid": "Invalid email address. {{value}}"
+    },
+    "webhookUrl": {
+      "notAllowed": "Webhook URL is not allowed by the SSRF policy."
+    },
+    "slackWebhookUrl": {
+      "notAllowed": "Slack Webhook URL is not allowed — must start with https://hooks.slack.com/services/"
+    },
+    "permission": {
+      "denied": "You do not have permission to perform this action."
+    },
+    "testDigest": {
+      "failed": "Failed to dispatch test digest: {{msg}}",
+      "notTriggered": "Test digest was not dispatched."
+    },
+    "cursorReset": {
+      "failed": "Failed to reset cursor: {{msg}}"
+    }
+  }
+}

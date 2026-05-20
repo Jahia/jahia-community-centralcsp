@@ -1,0 +1,28 @@
+<jmix = 'http://www.jahia.org/jahia/mix/1.0'>
+
+// Per-site CentralCSP settings node.
+// channelStatuses is stored as a JCR multi-valued String[] of pipe-separated
+// records ("<name>|<lastDeliveryAtISO>|<lastStatus>|<truncatedError>") instead
+// of a sub-node-per-channel or a single JSON blob: the UI deserializes one
+// element per channel, persistence stays human-readable for debugging, and we
+// keep a single CND nodetype.
+[jnt:centralCspSettings] > jnt:content, jmix:autoPublish
+ - apiKey (string)
+ - applicationId (string)
+ - applicationName (string)
+ - workspaceId (string)
+ - workspaceName (string)
+ - digestEnabled (boolean) = false
+ - digestCronExpression (string) = '0 0 8 * * ?'
+ - digestRecipients (string) multiple
+ - webhookEnabled (boolean) = false
+ - webhookUrl (string)
+ - webhookSecret (string)
+ - slackEnabled (boolean) = false
+ - slackWebhookUrl (string)
+ - apiKeyValidationStatus (string) = 'UNVALIDATED'
+ - lastCursor (date)
+ - lastDigestRunAt (date)
+ - lastDigestStatus (string)
+ - lastDigestError (string)
+ - channelStatuses (string) multiple

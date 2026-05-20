@@ -1,0 +1,32 @@
+<!--
+  CentralCSP digest email — HTML body.
+  Placeholders (all already HTML-escaped at DigestPayload construction):
+    {siteName}        — site display name
+    {applicationName} — CentralCSP application name
+    {windowFrom}      — ISO timestamp of cursor start
+    {windowTo}        — ISO timestamp of latest violation
+    {count}           — total violations in window
+    {rowsHtml}        — table rows (one <tr> per violation, capped)
+    {linkUrl}         — absolute URL to the violations tab
+    {testBanner}      — "[TEST]" marker for test digests (empty otherwise)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><title>CentralCSP digest</title></head>
+<body style="font-family:Arial,Helvetica,sans-serif;color:#222;">
+<h1 style="font-size:18px;margin:0 0 12px;">{testBanner}CentralCSP digest — {applicationName}</h1>
+<p>Site: <strong>{siteName}</strong></p>
+<p>Window: {windowFrom} → {windowTo} — <strong>{count}</strong> new violation(s)</p>
+<table cellspacing="0" cellpadding="6" border="1" style="border-collapse:collapse;font-size:12px;">
+  <thead>
+    <tr style="background:#f0f0f0;text-align:left;">
+      <th>Created at</th><th>Directive</th><th>Blocked URI</th><th>Document URI</th><th>Browser</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rowsHtml}
+  </tbody>
+</table>
+<p><a href="{linkUrl}" rel="noreferrer">View all violations in Jahia</a></p>
+</body>
+</html>

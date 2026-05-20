@@ -1,0 +1,173 @@
+{
+  "label": {
+    "menuEntry": "CentralCSP",
+    "apiKey": "Clé API",
+    "replaceApiKey": "Remplacer la clé API",
+    "clearApiKey": "Effacer la clé API",
+    "workspaceId": "Espace de travail",
+    "applicationId": "Application",
+    "digestEnabled": "Activer le résumé",
+    "digestCronExpression": "Planification du résumé (cron Quartz)",
+    "digestRecipients": "Destinataires du résumé",
+    "removeRecipient": "{{email}}, retirer ce destinataire",
+    "webhookEnabled": "Activer le webhook",
+    "webhookUrl": "URL du webhook",
+    "webhookSecret": "Secret du webhook",
+    "replaceWebhookSecret": "Remplacer le secret du webhook",
+    "slackEnabled": "Activer Slack",
+    "slackWebhookUrl": "URL Slack Incoming Webhook",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "sendTest": "Envoyer un test",
+    "sending": "Envoi…",
+    "sendTestAll": "Envoyer un résumé de test (tous les canaux activés)",
+    "resetCursor": "Réinitialiser le curseur",
+    "resetting": "Réinitialisation…",
+    "enable": "Activer",
+    "replace": "Remplacer",
+    "clear": "Effacer",
+    "secretSet": "Défini — cliquez sur Remplacer pour changer",
+    "loadingWorkspaces": "Chargement des espaces…",
+    "loadingApplications": "Chargement des applications…",
+    "opensInNewTab": "(ouvre dans un nouvel onglet)",
+    "channel": {
+      "email": "E-mail",
+      "webhook": "Webhook",
+      "slack": "Slack"
+    },
+    "apiKeyValidationStatus": {
+      "ok": "Validée",
+      "unauthorized": "Non autorisée — clé rejetée",
+      "unreachable": "Injoignable — API ne répond pas",
+      "unvalidated": "Non encore validée"
+    }
+  },
+  "placeholder": {
+    "apiKey": "Collez une clé API CentralCSP",
+    "recipient": "alice@example.com",
+    "webhookSecret": "Collez un nouveau secret partagé",
+    "selectWorkspace": "Sélectionnez un espace…",
+    "selectApplication": "Sélectionnez une application…"
+  },
+  "section": {
+    "apiAccess": "Accès API",
+    "schedule": "Planification",
+    "channels": "Canaux",
+    "diagnostics": "Diagnostics"
+  },
+  "tab": {
+    "settings": "Paramètres",
+    "violations": "Violations",
+    "listLabel": "Onglets CentralCSP"
+  },
+  "panel": {
+    "settingsHeading": "Paramètres — {{siteKey}}",
+    "violationsHeading": "Violations — {{siteKey}}",
+    "settingsIntro": "Connectez ce site à une application CentralCSP et choisissez la diffusion des résumés."
+  },
+  "channelStatus": {
+    "ok": "OK",
+    "failed": "Échec",
+    "neverRun": "Jamais exécuté"
+  },
+  "hint": {
+    "saveValidApiKeyFirst": "Enregistrez d'abord une clé API valide pour charger les espaces.",
+    "webhookUrl": "HTTPS uniquement — pas d'IP privée (politique SSRF).",
+    "slackWebhookUrl": "Doit commencer par https://hooks.slack.com/services/"
+  },
+  "cron": {
+    "hint": {
+      "dailyAt": "Chaque jour à {{time}}",
+      "hourlyAt": "Chaque heure à la minute {{minute}}",
+      "custom": "Planification personnalisée : {{expr}}",
+      "unparsable": "Expression non interprétable — le serveur la validera."
+    }
+  },
+  "apiKey": {
+    "replaceAnnounce": "Édition de la clé API. Tapez une nouvelle valeur et enregistrez.",
+    "replacedAnnounce": "Clé API mise à jour."
+  },
+  "digest": {
+    "enabledAnnounce": "Résumé activé.",
+    "disabledAnnounce": "Résumé désactivé."
+  },
+  "recipients": {
+    "addedAnnounce": "{{value}} ajouté.",
+    "removedAnnounce": "{{value}} supprimé.",
+    "duplicateAnnounce": "{{value}} déjà ajouté.",
+    "invalidAnnounce": "E-mail invalide : {{value}}.",
+    "fallbackHint": "Si vide, le résumé est envoyé à {{fallback}}."
+  },
+  "applications": {
+    "loadedAnnounce": "Applications chargées — {{count}} éléments"
+  },
+  "violations": {
+    "loadingInitial": "Chargement des violations…",
+    "loadFailed": "Échec du chargement : {{msg}}",
+    "retry": "Réessayer",
+    "loadMore": "Charger plus",
+    "loading": "Chargement…",
+    "loaded": "{{count}} violations chargées, {{total}} au total",
+    "endOfList": "Fin de la liste.",
+    "tableCaption": "Violations CentralCSP pour le site {{siteKey}}",
+    "col": {
+      "createdAt": "Créée le",
+      "directive": "Directive",
+      "blockedURI": "URI bloquée",
+      "documentURI": "URI du document",
+      "browserName": "Navigateur"
+    },
+    "empty": {
+      "heading": "Aucune donnée disponible",
+      "body": "Configurez une clé API et une application pour collecter les violations CSP.",
+      "cta": "Ouvrir les paramètres"
+    },
+    "none": {
+      "heading": "Aucune violation enregistrée",
+      "body": "Les violations apparaîtront ici dès que CentralCSP les remontera."
+    }
+  },
+  "success": {
+    "saved": "Paramètres enregistrés.",
+    "testDigestSent": "Résumé de test envoyé.",
+    "cursorReset": "Curseur réinitialisé."
+  },
+  "cancel": "Modifications annulées.",
+  "loading": "Chargement…",
+  "errors": {
+    "noSite": "Aucun site sélectionné.",
+    "load": {
+      "failed": "Échec du chargement des paramètres : {{msg}}"
+    },
+    "update": {
+      "failed": "Échec de l'enregistrement des paramètres."
+    },
+    "apiKey": {
+      "invalid": "La clé API a été rejetée par CentralCSP."
+    },
+    "cron": {
+      "invalid": "L'expression cron est invalide ou planifie des exécutions à moins de 15 minutes d'intervalle.",
+      "required": "Une expression cron est requise."
+    },
+    "recipients": {
+      "invalid": "Adresse e-mail invalide. {{value}}"
+    },
+    "webhookUrl": {
+      "notAllowed": "L'URL du webhook n'est pas autorisée par la politique SSRF."
+    },
+    "slackWebhookUrl": {
+      "notAllowed": "L'URL Slack n'est pas autorisée — elle doit commencer par https://hooks.slack.com/services/"
+    },
+    "permission": {
+      "denied": "Vous n'avez pas la permission d'effectuer cette action."
+    },
+    "testDigest": {
+      "failed": "Échec de l'envoi du résumé de test : {{msg}}",
+      "notTriggered": "Le résumé de test n'a pas été déclenché."
+    },
+    "cursorReset": {
+      "failed": "Échec de la réinitialisation du curseur : {{msg}}"
+    }
+  }
+}

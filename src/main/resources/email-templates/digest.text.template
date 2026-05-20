@@ -1,0 +1,10 @@
+{testBanner}CentralCSP digest — {applicationName}
+
+Site: {siteName}
+Window: {windowFrom} -> {windowTo}
+Total: {count} new violation(s)
+
+{rowsText}
+
+View all violations in Jahia:
+{linkUrl}

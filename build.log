@@ -1,0 +1,253 @@
+[[1;33mWARNING[m] 
+[[1;33mWARNING[m] Some problems were encountered while building the effective settings
+[[1;33mWARNING[m] 'servers.server.id' must be unique but found duplicate server with id jahia-enterprise-releases @ /home/fbourasse/.m2/settings.xml
+[[1;33mWARNING[m] 
+[[1;34mINFO[m] Scanning for projects...
+Downloading from jahia-public: https://devtools.jahia.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/maven-metadata.xml
+Progress (1): 2.5 kB                    Downloaded from jahia-public: https://devtools.jahia.com/nexus/content/groups/public/org/apache/maven/plugins/maven-surefire-plugin/maven-metadata.xml (2.5 kB at 7.5 kB/s)
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------< [0;36morg.jahia.community:jahia-community-centralcsp[0;1m >-----------[m
+[[1;34mINFO[m] [1mBuilding CentralCSP Connector 1.0.0-SNAPSHOT[m
+[[1;34mINFO[m] [1m-------------------------------[ bundle ]-------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-enforcer-plugin:1.1.1:enforce[m [1m(enforce-versions)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mgit-commit-id-plugin:4.0.0:revision[m [1m(get-the-git-infos)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mfrontend-maven-plugin:1.15.0:install-node-and-yarn[m [1m(npm install node and yarn)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Node v22.6.0 is already installed.
+[[1;34mINFO[m] Yarn 1.22.21 is already installed.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mfrontend-maven-plugin:1.15.0:yarn[m [1m(yarn install)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Running 'yarn ' in /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector
+[[1;34mINFO[m] yarn install v1.22.21
+[[1;34mINFO[m] [1/4] Resolving packages...
+[[1;34mINFO[m] success Already up-to-date.
+[[1;34mINFO[m] Done in 0.18s.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mfrontend-maven-plugin:1.15.0:yarn[m [1m(yarn post-install)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Running 'yarn build:production' in /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector
+[[1;34mINFO[m] yarn run v1.22.21
+[[1;34mINFO[m] $ yarn build --mode=production
+[[1;34mINFO[m] $ yarn webpack --mode=production
+[[1;34mINFO[m] $ webpack --mode=production
+[[1;34mINFO[m] (node:4105485) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[[1;34mINFO[m] (Use `node --trace-deprecation ...` to show where the warning was created)
+[[1;34mINFO[m] assets by path *.js 77.5 KiB
+[[1;34mINFO[m]   asset 347.jahia.e01287.js 66 KiB [emitted] [immutable] [minimized] 1 related asset
+[[1;34mINFO[m]   asset remoteEntry.js 6.97 KiB [emitted] [minimized] (name: jahiaCommunityCentralcsp) 1 related asset
+[[1;34mINFO[m]   asset centralcsp.bundle.js 4.49 KiB [emitted] [minimized] (name: main) 1 related asset
+[[1;34mINFO[m] assets by path bom/ 13.6 KiB
+[[1;34mINFO[m]   asset bom/bom.xml 7.01 KiB [emitted]
+[[1;34mINFO[m]   asset bom/bom.json 6.62 KiB [emitted]
+[[1;34mINFO[m] asset .well-known/sbom 6.62 KiB [emitted]
+[[1;34mINFO[m] asset package.json 2.56 KiB [emitted] [from: package.json] [copied]
+[[1;34mINFO[m] runtime modules 30.4 KiB 28 modules
+[[1;34mINFO[m] orphan modules 85.1 KiB [orphan] 15 modules
+[[1;34mINFO[m] built modules 114 KiB (javascript) 252 bytes (consume-shared) 6 bytes (remote) 6 bytes (share-init) [built]
+[[1;34mINFO[m]   javascript modules 114 KiB
+[[1;34mINFO[m]     modules by path ./node_modules/ 11.2 KiB 11 modules
+[[1;34mINFO[m]     modules by path ./src/javascript/ 103 KiB 3 modules
+[[1;34mINFO[m]     container entry 42 bytes [built] [code generated]
+[[1;34mINFO[m]     external "appShellRemote" 42 bytes [built] [code generated]
+[[1;34mINFO[m]   consume-shared-module modules 252 bytes
+[[1;34mINFO[m]     modules by path consume shared module (default) @jahia/ 84 bytes
+[[1;34mINFO[m]       consume shared module (default) @jahia/ui-extender@^1.1.0 (singleton) 42 bytes [built] [code generated]
+[[1;34mINFO[m]       consume shared module (default) @jahia/moonstone@>=2.16.2 <3.0.0-0 (singleton) 42 bytes [built] [code generated]
+[[1;34mINFO[m]     + 4 modules
+[[1;34mINFO[m]   remote @jahia/app-shell/bootstrap 6 bytes (remote) 6 bytes (share-init) [built] [code generated]
+[[1;34mINFO[m] 
+[[1;34mINFO[m] LOG from ./node_modules/sass-loader/dist/cjs.js sass-loader ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/javascript/CentralCsp/styles/CentralCsp.module.scss
+[[1;34mINFO[m] <w> Deprecation The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+[[1;34mINFO[m] <w> 
+[[1;34mINFO[m] <w> More info: https://sass-lang.com/d/legacy-js-api
+[[1;34mINFO[m] <w> 
+[[1;34mINFO[m] <w> null
+[[1;34mINFO[m] 
+[[1;34mINFO[m] webpack 5.107.0 compiled successfully in 1848 ms
+[[1;34mINFO[m] Done in 2.78s.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjahia-maven-plugin:6.13:native2ascii[m [1m(native2ascii)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Copying 18 resources from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 2 resources from target/native2ascii to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:compile[m [1m(default-compile)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Changes detected - recompiling the module! :source
+[[1;34mINFO[m] Compiling 38 source files with javac [debug target 11] to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:testCompile[m [1m(default-testCompile)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.5:test[m [1m(default-test)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] No tests to run.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjahia-maven-plugin:6.13:jahia-version[m [1m(jahia-version)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjahia-maven-plugin:6.13:package-imports[m [1m(package-imports)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Packaging imports from /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/src/main/import into archive /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/packaged-imports/META-INF/import.zip (excludes=null, inludes=null)
+[INFO] Building zip: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/packaged-imports/META-INF/import.zip
+[[1;34mINFO[m] Attaching directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/packaged-imports to project resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjahia-maven-plugin:6.13:dependencies[m [1m(prepare-package-dependencies)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Scanning project build directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/classes
+[[1;34mINFO[m] Scanned classes directory in 5 ms. Found 16 project packages.
+[[1;34mINFO[m] Scanning project dependencies...
+[[1;34mINFO[m] Using Aether helper for Maven 3.1+
+[[1;34mINFO[m] Scanned 14 project dependencies in 250 ms. Currently we have 16 project packages.
+[[1;34mINFO[m] Scanning resource directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/src/main/resources...
+[[1;33mWARNING[m] META-INF/definitions.cnd: Name jnt:centralCspSettings is missing namespace URI definition !
+[[1;33mWARNING[m] META-INF/definitions.cnd: Name jnt:content is missing namespace URI definition !
+[[1;34mINFO[m] Scanning resource directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/src/main/import...
+[[1;34mINFO[m] Scanned resource directories in 55 ms. Currently we have 16 project packages.
+[[1;34mINFO[m] Generated 18 package imports for project.
+[[1;34mINFO[m] Found referenced tag library URIs (from JSPs) :
+[[1;34mINFO[m]   http://java.sun.com/jsp/jstl/core  provided
+[[1;34mINFO[m]   http://java.sun.com/jsp/jstl/fmt  provided
+[[1;34mINFO[m]   http://java.sun.com/jsp/jstl/functions  provided
+[[1;34mINFO[m]   http://java.sun.com/jstl/core  provided
+[[1;34mINFO[m]   http://www.jahia.org/graphql-dxm-provider/functions  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/functions  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/internalLib  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/jcr  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/search  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/templateLib  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/uiComponentsLib  provided
+[[1;34mINFO[m]   http://www.jahia.org/tags/utilityLib  provided
+[[1;34mINFO[m] Found 1 new content node type definitions in project.
+[[1;34mINFO[m] Found 9 content node type definitions referenced in project.
+[[1;34mINFO[m] Building OSGi capabilities for Jahia module dependencies...
+[[1;34mINFO[m] Took 913 ms for the dependencies analysis
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-bundle-plugin:5.1.9:bundle[m [1m(default-bundle)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;33mWARNING[m] Bundle org.jahia.community:jahia-community-centralcsp:bundle:1.0.0-SNAPSHOT : Unused Import-Package instructions: [*~] 
+[[1;33mWARNING[m] Bundle org.jahia.community:jahia-community-centralcsp:bundle:1.0.0-SNAPSHOT : Classes found in the wrong directory: {META-INF/versions/9/module-info.class=module-info}
+[[1;34mINFO[m] Building bundle: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar
+[[1;34mINFO[m] Writing manifest: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/classes/META-INF/MANIFEST.MF
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-site-plugin:3.4:attach-descriptor[m [1m(attach-descriptor)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjahia-maven-plugin:6.13:check-dependencies[m [1m(verify-package-dependencies)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Scanning project build directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/classes
+[[1;34mINFO[m] Scanned classes directory in 174 ms. Found 16 project packages.
+[[1;34mINFO[m] Scanning project dependencies...
+[[1;34mINFO[m] Using Aether helper for Maven 3.1+
+[[1;34mINFO[m] Scanned 14 project dependencies in 196 ms. Currently we have 16 project packages.
+[[1;34mINFO[m] Explicit package configuration found for graphql.
+[[1;34mINFO[m] Explicit package configuration version[13.0,99) is different than BND one [21.5,22) for graphql.
+[[1;34mINFO[m] Explicit package configuration found for graphql.annotations.annotationTypes.
+[[1;34mINFO[m] Explicit package configuration version[7.2,99) is different than BND one [21.1,22) for graphql.annotations.annotationTypes.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.modules.graphql.provider.dxm.
+[[1;34mINFO[m] Explicit package configuration version[2.8,4) is different than BND one [3.4,4) for org.jahia.modules.graphql.provider.dxm.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.content.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.content.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.mail.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.mail.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.scheduler.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.scheduler.
+[[1;34mINFO[m] Explicit package configuration found for org.quartz.
+[[1;34mINFO[m] Explicit package configuration version[2.0,3) is different than BND one [2.3,3) for org.quartz.
+[[1;34mINFO[m] Explicit package configuration found for graphql.
+[[1;34mINFO[m] Explicit package configuration version[13.0,99) is different than BND one null for graphql.
+[[1;33mWARNING[m] Duplicate import detected on package graphql, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for graphql.annotations.annotationTypes.
+[[1;34mINFO[m] Explicit package configuration version[7.2,99) is different than BND one null for graphql.annotations.annotationTypes.
+[[1;33mWARNING[m] Duplicate import detected on package graphql.annotations.annotationTypes, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for graphql.schema.
+[[1;34mINFO[m] Explicit package configuration version[13.0,99) is different than BND one [21.5,22) for graphql.schema.
+[[1;33mWARNING[m] Duplicate import detected on package javax.script, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;33mWARNING[m] Duplicate import detected on package javax.xml.xpath, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;33mWARNING[m] Duplicate import detected on package org.apache.commons.lang3, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;33mWARNING[m] Duplicate import detected on package org.apache.commons.lang3.time, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for org.apache.naming.java.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.defaults.config.spring.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.exceptions.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.modules.graphql.provider.dxm.
+[[1;34mINFO[m] Explicit package configuration version[2.8,4) is different than BND one null for org.jahia.modules.graphql.provider.dxm.
+[[1;33mWARNING[m] Duplicate import detected on package org.jahia.modules.graphql.provider.dxm, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.content.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.content.
+[[1;33mWARNING[m] Duplicate import detected on package org.jahia.services.content, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.mail.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.mail.
+[[1;33mWARNING[m] Duplicate import detected on package org.jahia.services.mail, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for org.jahia.services.scheduler.
+[[1;34mINFO[m] Explicit package configuration version[8.0,99) is different than BND one null for org.jahia.services.scheduler.
+[[1;33mWARNING[m] Duplicate import detected on package org.jahia.services.scheduler, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Explicit package configuration found for org.quartz.
+[[1;34mINFO[m] Explicit package configuration version[2.0,3) is different than BND one null for org.quartz.
+[[1;33mWARNING[m] Duplicate import detected on package org.quartz, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;33mWARNING[m] Duplicate import detected on package org.xml.sax, will remove duplicate. To remove this warning remove the duplicate import (possibly coming from a explicit import in the maven-bundle-plugin instructions)
+[[1;34mINFO[m] Extract JAR /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar contents to directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar-1779282361380
+[[1;34mINFO[m] Overwriting existing META-INF/MANIFEST file
+[[1;34mINFO[m] Building jar: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar
+[[1;34mINFO[m] Deleted temporary JAR extraction directory /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar-1779282361380
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-source-plugin:2.4:jar-no-fork[m [1m(attach-sources)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Building jar: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT-sources.jar
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:3.1.0:install[m [1m(default-install)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Installing /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/pom.xml to /home/fbourasse/.m2/repository/org/jahia/community/jahia-community-centralcsp/1.0.0-SNAPSHOT/jahia-community-centralcsp-1.0.0-SNAPSHOT.pom
+[[1;34mINFO[m] Installing /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar to /home/fbourasse/.m2/repository/org/jahia/community/jahia-community-centralcsp/1.0.0-SNAPSHOT/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar
+[[1;34mINFO[m] Installing /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/jahia-community-centralcsp-1.0.0-SNAPSHOT-sources.jar to /home/fbourasse/.m2/repository/org/jahia/community/jahia-community-centralcsp/1.0.0-SNAPSHOT/jahia-community-centralcsp-1.0.0-SNAPSHOT-sources.jar
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-bundle-plugin:5.1.9:install[m [1m(default-install)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Installing org/jahia/community/jahia-community-centralcsp/1.0.0-SNAPSHOT/jahia-community-centralcsp-1.0.0-SNAPSHOT.jar
+[[1;34mINFO[m] Writing OBR metadata
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------< [0;36morg.jahia.community:jahia-community-centralcsp[0;1m >-----------[m
+[[1;34mINFO[m] [1mBuilding CentralCSP Connector 1.0.0-SNAPSHOT[m
+[[1;34mINFO[m] [1m-------------------------------[ bundle ]-------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msonar-maven-plugin:5.3.0.6276:sonar[m [1m(default-cli)[m @ [36mjahia-community-centralcsp[0;1m ---[m
+[[1;34mINFO[m] Java 11.0.30 Ubuntu (64-bit)
+[[1;34mINFO[m] Linux 6.8.0-94-generic (amd64)
+[[1;34mINFO[m] Communicating with SonarQube Server 2026.1.0.119033
+[[1;34mINFO[m] JRE provisioning: os[linux], arch[x86_64]
+[[1;34mINFO[m] Starting SonarScanner Engine...
+[[1;34mINFO[m] Java 21.0.9 Eclipse Adoptium (64-bit)
+[[1;34mINFO[m] Load global settings
+[[1;34mINFO[m] Load global settings (done) | time=437ms
+[[1;34mINFO[m] Server id: 48A8E9DF-AV03IX4oFXkrR0stbdAP
+[[1;34mINFO[m] Loading required plugins
+[[1;34mINFO[m] Load plugins index
+[[1;34mINFO[m] Load plugins index (done) | time=57ms
+[[1;34mINFO[m] Load/download plugins
+[[1;34mINFO[m] Load/download plugins (done) | time=61ms
+[[1;34mINFO[m] Loaded core extensions: developer-scanner
+[[1;34mINFO[m] Process project properties
+[[1;34mINFO[m] Process project properties (done) | time=13ms
+[[1;34mINFO[m] Project key: org.jahia.community:jahia-community-centralcsp
+[[1;34mINFO[m] Base dir: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector
+[[1;34mINFO[m] Working dir: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector/target/sonar
+[[1;34mINFO[m] Load project settings for component key: 'org.jahia.community:jahia-community-centralcsp'
+[[1;34mINFO[m] Load project branches
+[[1;34mINFO[m] Load project branches (done) | time=53ms
+[[1;34mINFO[m] Load branch configuration
+[[1;34mINFO[m] Load branch configuration (done) | time=1ms
+[[1;34mINFO[m] Load quality profiles
+[[1;34mINFO[m] Load quality profiles (done) | time=144ms
+[[1;34mINFO[m] Load active rules
+[[1;34mINFO[m] Load active rules (done) | time=348ms
+[[1;34mINFO[m] Load analysis cache
+[[1;34mINFO[m] Load analysis cache (404) | time=51ms
+[[1;34mINFO[m] Preprocessing files...
+[[1;31mERROR[m] Not inside a Git work tree: /home/fbourasse/Documents/SUPPORT/INFRA-3622/centralcsp-connector
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;31mBUILD FAILURE[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  28.496 s
+[[1;34mINFO[m] Finished at: 2026-05-20T15:06:07+02:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;31mERROR[m] Failed to execute goal [32morg.sonarsource.scanner.maven:sonar-maven-plugin:5.3.0.6276:sonar[m [1m(default-cli)[m on project [36mjahia-community-centralcsp[m: [1;31mThe scanner analysis has failed! See the logs for more details.[m -> [1m[Help 1][m
+[[1;31mERROR[m] 
+[[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[[1;31mERROR[m] 
+[[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
