@@ -1,6 +1,6 @@
 <!--
   CentralCSP digest email — HTML body.
-  Placeholders (all already HTML-escaped at DigestPayload construction):
+  Placeholders (all HTML-escaped at DigestPayload construction — SEC-001):
     {siteName}        — site display name
     {applicationName} — CentralCSP application name
     {windowFrom}      — ISO timestamp of cursor start
