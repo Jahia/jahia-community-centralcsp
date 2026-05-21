@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Banner, Button, Dropdown, Field, Input, Typography} from '@jahia/moonstone';
+import {Button, Dropdown, Field, Input, Typography} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {useCentralCspSettings} from './hooks/useCentralCspSettings';
 import {mapGraphQLError} from './hooks/useServerErrorMapping';
@@ -279,15 +279,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
 
     if (error) {
         // SEC-014: never echo raw Apollo error text into the DOM.
-        return (
-            <Banner
-                role="alert"
-                variant="danger"
-                title={t('errors.load.failed', {msg: t(mapGraphQLError(error).messageKey)})}
-            >
-                <></>
-            </Banner>
-        );
+        return <div role="alert">{t('errors.load.failed', {msg: t(mapGraphQLError(error).messageKey)})}</div>;
     }
 
     const apiKeyValidationStatus = (settings && settings.apiKeyValidationStatus) || 'UNVALIDATED';
@@ -392,10 +384,10 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                             aria-busy={workspacesLoading ? 'true' : undefined}
                             aria-describedby={!hasValidKey ? 'ccsp-workspace-hint' : undefined}
                             value={workspaceId || ''}
-                            label={
+                            placeholder={
                                 workspacesLoading
                                     ? t('label.loadingWorkspaces')
-                                    : (workspaces.find(w => w.id === workspaceId) || {}).name || t('placeholder.selectWorkspace')
+                                    : t('placeholder.selectWorkspace')
                             }
                             data={workspaces.map(w => ({label: w.name, value: w.id}))}
                             onChange={(_, item) => {
@@ -423,10 +415,10 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                             aria-required="true"
                             aria-busy={applicationsLoading ? 'true' : undefined}
                             value={applicationId || ''}
-                            label={
+                            placeholder={
                                 applicationsLoading
                                     ? t('label.loadingApplications')
-                                    : (applications.find(a => a.id === applicationId) || {}).name || t('placeholder.selectApplication')
+                                    : t('placeholder.selectApplication')
                             }
                             data={applications.map(a => ({label: a.name, value: a.id}))}
                             onChange={(_, item) => {

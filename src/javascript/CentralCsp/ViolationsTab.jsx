@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Banner, Button, EmptyData, Loader, Table} from '@jahia/moonstone';
+import {Button} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {GET_CENTRALCSP_VIOLATIONS} from './gql/queries';
 import {useLiveRegions} from './components/LiveRegions';
@@ -92,13 +92,8 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
                 <div role="region" aria-labelledby="ccsp-empty-heading" className={styles.ccsp_empty}>
-                    <h3 id="ccsp-empty-heading" className={styles.ccsp_sr_only}>
-                        {t('violations.empty.heading')}
-                    </h3>
-                    <EmptyData
-                        title={t('violations.empty.heading')}
-                        message={t('violations.empty.body')}
-                    />
+                    <h3 id="ccsp-empty-heading">{t('violations.empty.heading')}</h3>
+                    <p>{t('violations.empty.body')}</p>
                     <Button
                         type="button"
                         label={t('violations.empty.cta')}
@@ -116,10 +111,7 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 <h2 ref={panelHeadingRef} tabIndex={-1} className={styles.ccsp_page_header}>
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
-                <div role="status">
-                    <Loader/>
-                    <span className={styles.ccsp_sr_only}>{t('violations.loadingInitial')}</span>
-                </div>
+                <div role="status">{t('violations.loadingInitial')}</div>
             </div>
         );
     }
@@ -130,19 +122,16 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 <h2 ref={panelHeadingRef} tabIndex={-1} className={styles.ccsp_page_header}>
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
-                <Banner
-                    role="alert"
-                    variant="danger"
-                    title={t('violations.loadFailed', {msg: t(mapGraphQLError(error).messageKey)})}
-                >
+                <div role="alert">
                     {/* SEC-014: do not echo raw GraphQL/Apollo error text. */}
+                    {t('violations.loadFailed', {msg: t(mapGraphQLError(error).messageKey)})}
                     <Button
                         type="button"
                         label={t('violations.retry')}
                         variant="secondary"
                         onClick={() => refetch()}
                     />
-                </Banner>
+                </div>
             </div>
         );
     }
@@ -167,7 +156,7 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 {t('panel.violationsHeading', {siteKey})}
             </h2>
 
-            <Table
+            <table
                 aria-labelledby="ccsp-violations-caption"
                 aria-rowcount={rows.length + 1}
                 className={styles.ccsp_violations_table}
@@ -208,7 +197,7 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                         );
                     })}
                 </tbody>
-            </Table>
+            </table>
 
             {hasMore && (
                 <Button
