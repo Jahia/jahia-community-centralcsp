@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useQuery} from '@apollo/client';
+import {Tab, TabItem} from '@jahia/moonstone';
 import LiveRegionProvider from './components/LiveRegions';
 import SettingsTab from './SettingsTab';
 import ViolationsTab from './ViolationsTab';
@@ -17,12 +18,14 @@ import {GET_CENTRALCSP_SETTINGS} from './gql/queries';
  *   browser back-button is not polluted.
  * - On tab change, moves focus to the active panel's <h2 tabindex="-1">.
  *
- * Note: Moonstone exposes a <Tabs> primitive in some versions but the API
- * surface differs across versions. To stay forward-compatible we render
- * an ARIA tablist by hand using standard semantics (role="tablist" / "tab"
- * / "tabpanel" + roving tabindex + arrow keys). This is the same set of
- * semantics Moonstone's <Tabs> provides; if a future migration to
- * <Tabs> is wanted, the contract is unchanged.
+ * Note: the tablist is rendered with Moonstone <Tab>/<TabItem> so visual
+ * styling (selected state, focus ring, typography) matches the rest of the
+ * Jahia admin shell. Moonstone <Tab> renders role="tablist" and <TabItem>
+ * renders role="tab" + aria-selected; all our additional semantics
+ * (aria-controls, id, tabIndex, onKeyDown, ref) are forwarded via prop
+ * spread so the roving-tabindex + arrow/Home/End contract documented in
+ * ACCESSIBILITY.md §2 is unchanged. The <tabpanel> markup below stays
+ * hand-written.
  */
 function readTabFromUrl() {
     try {
@@ -127,29 +130,26 @@ function CentralCspRoute(props) {
     return (
         <LiveRegionProvider>
             <div>
-                <div role="tablist" aria-label={t('tab.listLabel')}>
+                <Tab aria-label={t('tab.listLabel')}>
                     {TABS.map((tab, idx) => {
                         const selected = activeTab === tab.key;
                         return (
-                            <button
+                            <TabItem
                                 key={tab.key}
                                 ref={el => {
                                     tabRefs.current[tab.key] = el;
                                 }}
-                                role="tab"
-                                type="button"
                                 id={`ccsp-tab-${tab.key}`}
-                                aria-selected={selected}
+                                label={t(tab.labelKey)}
+                                isSelected={selected}
                                 aria-controls={`ccsp-panel-${tab.key}`}
                                 tabIndex={selected ? 0 : -1}
                                 onClick={() => setActiveTab(tab.key)}
                                 onKeyDown={e => handleTabKeyDown(e, idx)}
-                            >
-                                {t(tab.labelKey)}
-                            </button>
+                            />
                         );
                     })}
-                </div>
+                </Tab>
 
                 {/* Each tabpanel exists; inactive ones are hidden so AT removes
                     their controls and Apollo queries inside them don't fire. */}
