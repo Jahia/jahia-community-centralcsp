@@ -1,0 +1,6 @@
+mutation SendCentralCspTestDigest($siteKey: String!, $channels: [String]) {
+    sendCentralCspTestDigest(siteKey: $siteKey, channels: $channels) {
+        success
+        channelStatuses { name enabled lastDeliveryAt lastStatus lastError }
+    }
+}

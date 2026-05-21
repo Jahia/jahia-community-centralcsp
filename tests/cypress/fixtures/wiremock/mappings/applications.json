@@ -1,0 +1,10 @@
+{
+  "request": { "method": "GET", "urlPathPattern": "/workspaces/.+/applications" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      { "_id": "app1", "name": "Demo App", "url": "https://demo.example.com" }
+    ]
+  }
+}

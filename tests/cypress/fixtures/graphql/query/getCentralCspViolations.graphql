@@ -1,0 +1,12 @@
+query GetCentralCspViolations($siteKey: String!, $after: String, $limit: Int) {
+    centralCspViolations(siteKey: $siteKey, after: $after, limit: $limit) {
+        data {
+            id
+            directive
+            blockedURI
+            documentURI
+        }
+        nextCursor
+        limit
+    }
+}

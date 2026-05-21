@@ -1,0 +1,62 @@
+services:
+    jahia:
+        image: '${JAHIA_IMAGE}'
+        container_name: jahia
+        ports:
+            - '8080:8080'
+            - '8000:8000'
+        environment:
+            - SUPER_USER_PASSWORD=${SUPER_USER_PASSWORD}
+            - JAHIA_LICENSE=${JAHIA_LICENSE}
+            - JPDA=true
+            - 'JAVA_OPTS=-Djahia.module.dev=true -Dorg.jahia.community.centralcsp.apiBaseUrl=http://wiremock:18080 -Dorg.jahia.community.centralcsp.testHostsAllowlist=wiremock,mailpit -Dorg.jahia.community.centralcsp.testWebhookPort=18080'
+        depends_on:
+            - mailpit
+            - wiremock
+        extra_hosts:
+            - jahia:127.0.0.1
+        networks:
+            - stack
+
+    mailpit:
+        image: 'axllent/mailpit'
+        container_name: mailpit
+        ports:
+            - '1025:1025'
+            - '8025:8025'
+        networks:
+            - stack
+
+    wiremock:
+        image: 'wiremock/wiremock:3.9.1'
+        container_name: wiremock
+        ports:
+            - '18080:18080'
+        command: ["--port", "18080", "--global-response-templating", "--verbose"]
+        volumes:
+            - ./cypress/fixtures/wiremock:/home/wiremock
+        networks:
+            - stack
+
+    cypress:
+        image: '${TESTS_IMAGE}'
+        # https://github.com/cypress-io/cypress/issues/350
+        ipc: host
+        container_name: cypress
+        depends_on:
+            - jahia
+            - mailpit
+            - wiremock
+        environment:
+            - MANIFEST=${MANIFEST}
+            - SUPER_USER_PASSWORD=${SUPER_USER_PASSWORD}
+            - JAHIA_URL=http://jahia:8080
+            - MAILPIT_URL=http://mailpit:8025
+            - WIREMOCK_URL=http://wiremock:18080
+            - NEXUS_USERNAME=${NEXUS_USERNAME}
+            - NEXUS_PASSWORD=${NEXUS_PASSWORD}
+        networks:
+            - stack
+
+networks:
+    stack:

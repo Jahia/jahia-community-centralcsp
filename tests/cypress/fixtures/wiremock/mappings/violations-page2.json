@@ -1,0 +1,20 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/applications/.+/violations",
+    "queryParameters": {
+      "after": { "matches": ".+" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": [
+        { "_id": "v4", "directive": "frame-src", "blockedUri": "https://evil.example.com/iframe", "documentUri": "https://demo.example.com/p4", "occurrences": 1, "firstSeenAt": "2026-05-20T08:00:00Z", "lastSeenAt": "2026-05-20T08:05:00Z" }
+      ],
+      "limit": 3
+    }
+  }
+}

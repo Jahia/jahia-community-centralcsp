@@ -1,0 +1,6 @@
+query GetCentralCspWorkspaces($siteKey: String!) {
+    centralCspWorkspaces(siteKey: $siteKey) {
+        id
+        name
+    }
+}

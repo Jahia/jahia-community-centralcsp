@@ -1,0 +1,23 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/applications/.+/violations",
+    "queryParameters": {
+      "after": { "absent": true }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "data": [
+        { "_id": "v1", "directive": "script-src", "blockedUri": "https://evil.example.com/a.js", "documentUri": "https://demo.example.com/p1", "occurrences": 3, "firstSeenAt": "2026-05-18T10:00:00Z", "lastSeenAt": "2026-05-18T10:30:00Z" },
+        { "_id": "v2", "directive": "img-src",    "blockedUri": "https://evil.example.com/b.png", "documentUri": "https://demo.example.com/p2", "occurrences": 1, "firstSeenAt": "2026-05-18T11:00:00Z", "lastSeenAt": "2026-05-18T11:05:00Z" },
+        { "_id": "v3", "directive": "style-src",  "blockedUri": "https://evil.example.com/c.css", "documentUri": "https://demo.example.com/p3", "occurrences": 2, "firstSeenAt": "2026-05-18T12:00:00Z", "lastSeenAt": "2026-05-18T12:10:00Z" }
+      ],
+      "nextCursor": "2026-05-19T12:00:00Z",
+      "limit": 3
+    }
+  }
+}

@@ -1,0 +1,47 @@
+mutation UpdateCentralCspSettings(
+    $siteKey: String!
+    $apiKey: String
+    $workspaceId: String
+    $workspaceName: String
+    $applicationId: String
+    $applicationName: String
+    $digestEnabled: Boolean
+    $digestCronExpression: String
+    $digestRecipients: [String]
+    $webhookEnabled: Boolean
+    $webhookUrl: String
+    $webhookSecret: String
+    $slackEnabled: Boolean
+    $slackWebhookUrl: String
+) {
+    updateCentralCspSettings(
+        siteKey: $siteKey
+        apiKey: $apiKey
+        workspaceId: $workspaceId
+        workspaceName: $workspaceName
+        applicationId: $applicationId
+        applicationName: $applicationName
+        digestEnabled: $digestEnabled
+        digestCronExpression: $digestCronExpression
+        digestRecipients: $digestRecipients
+        webhookEnabled: $webhookEnabled
+        webhookUrl: $webhookUrl
+        webhookSecret: $webhookSecret
+        slackEnabled: $slackEnabled
+        slackWebhookUrl: $slackWebhookUrl
+    ) {
+        siteKey
+        hasApiKey
+        apiKeyMasked
+        apiKeyValidationStatus
+        workspaceId
+        workspaceName
+        applicationId
+        applicationName
+        webhookEnabled
+        webhookUrlMask
+        hasWebhookSecret
+        slackEnabled
+        slackWebhookUrlMask
+    }
+}

@@ -1,0 +1,23 @@
+query GetCentralCspSettings($siteKey: String!) {
+    centralCspSettings(siteKey: $siteKey) {
+        siteKey
+        hasApiKey
+        apiKeyMasked
+        apiKeyValidationStatus
+        workspaceId
+        workspaceName
+        applicationId
+        applicationName
+        digestEnabled
+        digestCronExpression
+        digestRecipients
+        effectiveRecipients
+        webhookEnabled
+        webhookUrlMask
+        hasWebhookSecret
+        slackEnabled
+        slackWebhookUrlMask
+        lastCursor
+        channelStatuses { name enabled lastDeliveryAt lastStatus lastError }
+    }
+}

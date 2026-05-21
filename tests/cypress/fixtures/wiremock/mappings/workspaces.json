@@ -1,0 +1,10 @@
+{
+  "request": { "method": "GET", "urlPath": "/workspaces" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      { "_id": "ws1", "name": "Demo Workspace" }
+    ]
+  }
+}

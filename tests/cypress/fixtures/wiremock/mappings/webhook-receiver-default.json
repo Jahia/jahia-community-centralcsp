@@ -1,0 +1,4 @@
+{
+  "request": { "method": "POST", "urlPath": "/webhook-receiver" },
+  "response": { "status": 200, "jsonBody": { "ok": true } }
+}
