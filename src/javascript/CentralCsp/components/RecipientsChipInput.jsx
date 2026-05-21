@@ -1,7 +1,7 @@
 import React, {useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
-import {Typography} from '@jahia/moonstone';
+import {Chip, Typography} from '@jahia/moonstone';
 import styles from '../styles/CentralCsp.module.scss';
 import {useLiveRegions} from './LiveRegions';
 
@@ -158,7 +158,7 @@ export function RecipientsChipInput({
             <ul role="list" aria-labelledby={labelId} className={styles.ccsp_chip_list}>
                 {value.map((email, idx) => (
                     <li key={email} className={styles.ccsp_chip}>
-                        <span className={styles.ccsp_chip_text}>{email}</span>
+                        <Chip label={email}/>
                         <button
                             ref={el => {
                                 chipRefs.current[idx] = el;
