@@ -96,7 +96,8 @@
 }
 
 .ccsp_api_key_row > :first-child {
-    flex: 0 1 auto;
+    flex: 1 1 320px;
+    min-width: 320px;
 }
 
 /* Channel status badge */
