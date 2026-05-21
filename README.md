@@ -144,9 +144,5 @@ before it lands.
 
 ## License
 
-The repository does not currently ship a top-level `LICENSE.txt` and the
-Maven POM does not declare a `<licenses>` block. The frontend `package.json`
-declares `MIT` and the Cypress workspace declares `SEE LICENSE IN LICENSE.txt`
-(file not yet present). Treat the module as Jahia Community licensed until a
-license file is committed; raise an issue if you need a definitive answer
-before shipping.
+MIT License — see [`LICENSE.txt`](./LICENSE.txt). The `<licenses>` block in
+`pom.xml` mirrors this declaration.
