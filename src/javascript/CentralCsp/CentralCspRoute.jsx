@@ -62,14 +62,14 @@ function CentralCspRoute(props) {
     const headingRef = useRef(null);
     const tabRefs = useRef({});
 
-    // M-07 — document.title per siteKey.
+    // M-07 - document.title per siteKey.
     useEffect(() => {
         if (!siteKey) {
             return undefined;
         }
 
         const prev = document.title;
-        document.title = `CentralCSP — ${siteKey} — Jahia Administration`;
+        document.title = `CentralCSP - ${siteKey} - Jahia Administration`;
         return () => {
             document.title = prev;
         };

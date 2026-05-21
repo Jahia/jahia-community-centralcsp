@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('10 — SSRF rejection', () => {
+describe('10 - SSRF rejection', () => {
     const siteKey = 'digitall'
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const updateMutation: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/updateCentralCspSettings.graphql')

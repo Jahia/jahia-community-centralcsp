@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('01 — settings round trip', () => {
+describe('01 - settings round trip', () => {
     const siteKey = 'digitall'
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const updateMutation: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/updateCentralCspSettings.graphql')

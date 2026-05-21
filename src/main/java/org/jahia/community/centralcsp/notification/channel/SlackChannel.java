@@ -40,7 +40,7 @@ public class SlackChannel implements NotificationChannel {
 
     @Activate
     void activate() {
-        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
+        // SEC-008: Deliberate - no redirects for outbound channel deliveries.
         this.client = new OkHttpClient.Builder()
                 .connectTimeout(CentralCspConstants.DELIVERY_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(CentralCspConstants.DELIVERY_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
@@ -112,7 +112,7 @@ public class SlackChannel implements NotificationChannel {
         header.put("type", "header");
         Map<String, Object> headerText = new LinkedHashMap<>();
         headerText.put("type", "plain_text");
-        headerText.put("text", truncate(banner + "CentralCSP digest — "
+        headerText.put("text", truncate(banner + "CentralCSP digest - "
                 + nv(payload.getApplicationName()) + " (" + payload.getTotalCount() + " new)"));
         header.put("text", headerText);
         blocks.add(header);
@@ -154,7 +154,7 @@ public class SlackChannel implements NotificationChannel {
             ctx.put("type", "context");
             Map<String, Object> ctxText = new LinkedHashMap<>();
             ctxText.put("type", "mrkdwn");
-            ctxText.put("text", "+ " + more + " more — view all in Jahia");
+            ctxText.put("text", "+ " + more + " more - view all in Jahia");
             List<Map<String, Object>> elements = new ArrayList<>();
             elements.add(ctxText);
             ctx.put("elements", elements);
@@ -178,7 +178,7 @@ public class SlackChannel implements NotificationChannel {
 
     private static String toS(Instant i) { return i == null ? null : i.toString(); }
 
-    /** SEC-012: size-capped read — never load more than MAX_RESPONSE_BYTES into memory. */
+    /** SEC-012: size-capped read - never load more than MAX_RESPONSE_BYTES into memory. */
     private static String safeBodySnippet(Response resp) {
         try {
             ResponseBody body = resp.body();

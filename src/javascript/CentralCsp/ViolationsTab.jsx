@@ -9,11 +9,11 @@ import {useLiveRegions} from './components/LiveRegions';
 import {mapGraphQLError} from './hooks/useServerErrorMapping';
 
 /*
- * ACCESSIBILITY.md §6 — semantic <table>, visually-hidden <caption>,
+ * ACCESSIBILITY.md §6 - semantic <table>, visually-hidden <caption>,
  * <th scope="col">, aria-rowcount/aria-rowindex, sortable createdAt button,
  * "Load more" with focus to first new row, polite count announcement.
  *
- * §6.1 last rule: URLs render as plain text — never dangerouslySetInnerHTML.
+ * §6.1 last rule: URLs render as plain text - never dangerouslySetInnerHTML.
  */
 export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationId, onGoToSettings}) {
     const {t} = useTranslation('jahia-community-centralcsp');

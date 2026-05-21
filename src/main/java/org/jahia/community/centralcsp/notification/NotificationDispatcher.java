@@ -97,7 +97,7 @@ public class NotificationDispatcher {
                     (System.nanoTime() - t0) / 1_000_000L, e.getHttpStatus(),
                     redacted(e.getMessage()));
         } catch (RuntimeException e) {
-            // SEC-016: do not log the full stack trace at WARN — OkHttp/network exception
+            // SEC-016: do not log the full stack trace at WARN - OkHttp/network exception
             // messages can carry the configured webhook hostname, leaking it into server logs.
             LOGGER.warn("Channel {} unexpected failure: {}", c.name(), e.getClass().getSimpleName());
             LOGGER.debug("Channel {} unexpected failure (details)", c.name(), e);

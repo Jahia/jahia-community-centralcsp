@@ -1,7 +1,7 @@
 import { DocumentNode } from 'graphql'
 import { createUser, deleteUser } from '@jahia/cypress'
 
-describe('02 — permissions', () => {
+describe('02 - permissions', () => {
     const siteKey = 'digitall'
     const editorLogin = 'ccsp-editor'
     const password = 'TestPassword1!'

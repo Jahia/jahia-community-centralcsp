@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('11 — API key probe on save', () => {
+describe('11 - API key probe on save', () => {
     const siteKey = 'digitall'
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const updateMutation: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/updateCentralCspSettings.graphql')

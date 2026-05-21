@@ -5,18 +5,18 @@ import {Chip, Typography} from '@jahia/moonstone';
 import styles from '../styles/CentralCsp.module.scss';
 import {useLiveRegions} from './LiveRegions';
 
-// RFC 5322 simplified — same shape as MailService server-side check accepts.
+// RFC 5322 simplified - same shape as MailService server-side check accepts.
 const EMAIL_RE = /^[^\s<>"]+@[^\s<>"@]+\.[^\s<>"@]+$/;
 
 const COMMIT_KEYS = new Set(['Enter', ',', ';']);
 
 /*
- * ACCESSIBILITY.md §4.8 — full keyboard contract for the chip input.
+ * ACCESSIBILITY.md §4.8 - full keyboard contract for the chip input.
  *
  * - Container: role="group" with aria-labelledby + aria-describedby.
  * - Chip list: <ul role="list">; each chip is an <li> with a SEPARATE remove
  *   <button aria-label="{email}, remove recipient">. Chip itself is not a button.
- * - Commit: Enter, ',', ';', blur — all after RFC 5322 validation.
+ * - Commit: Enter, ',', ';', blur - all after RFC 5322 validation.
  * - Backspace on empty input removes last chip and moves focus to its remove
  *   button if any (or stays on input if list was empty).
  * - ArrowLeft from input moves focus to last chip's remove button.
@@ -85,7 +85,7 @@ export function RecipientsChipInput({
         onChange(next);
         announcePolite(t('recipients.removedAnnounce', {value: removed}));
 
-        // Focus management — move to previous chip's remove btn, else to input.
+        // Focus management - move to previous chip's remove btn, else to input.
         setTimeout(() => {
             if (next.length === 0) {
                 if (inputRef.current) {

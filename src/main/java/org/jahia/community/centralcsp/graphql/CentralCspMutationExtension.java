@@ -272,7 +272,7 @@ public class CentralCspMutationExtension {
         try {
             CentralCspPermissions.requireSiteAdmin(siteKey);
             if (StringUtils.isBlank(cursor)) {
-                // unset = "since now" — store now as cursor so next tick fetches forward-only.
+                // unset = "since now" - store now as cursor so next tick fetches forward-only.
                 service().advanceCursor(siteKey, Instant.now());
             } else {
                 Instant c;

@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('08 — slack delivery', () => {
+describe('08 - slack delivery', () => {
     const siteKey = 'digitall'
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const updateMutation: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/updateCentralCspSettings.graphql')
@@ -37,7 +37,7 @@ describe('08 — slack delivery', () => {
             const slack = res.channelStatuses.find((c: any) => c.name === 'slack')
             expect(slack, 'slack channel status present').to.exist
             expect(slack.enabled).to.equal(true)
-            // lastStatus is recorded (success or failure) — we don't require success since
+            // lastStatus is recorded (success or failure) - we don't require success since
             // the real hooks.slack.com is unreachable, but the attempt must have happened.
             expect(slack.lastStatus).to.match(/success|failure|partial/)
         })

@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import styles from '../styles/CentralCsp.module.scss';
 
 /*
- * ACCESSIBILITY.md §4.12 — two fixed-role live regions, mounted from first
+ * ACCESSIBILITY.md §4.12 - two fixed-role live regions, mounted from first
  * render to last unmount. Roles are stamped ONCE in JSX; never change roles
  * post-mount (mirrors C-01 from SecurityTxtSettings).
  *
  * Provider exposes:
- *   announcePolite(msg)    — non-blocking notifications (save success, chip add/remove,
- *                            "Applications loaded — N items", channel test success, etc.)
- *   announceAssertive(msg) — blocking validation errors (INVALID_API_KEY, etc.) and
+ *   announcePolite(msg)    - non-blocking notifications (save success, chip add/remove,
+ *                            "Applications loaded - N items", channel test success, etc.)
+ *   announceAssertive(msg) - blocking validation errors (INVALID_API_KEY, etc.) and
  *                            channel test failures.
  *
  * Each writer clears the region between events of the same value so AT

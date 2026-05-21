@@ -1,5 +1,5 @@
 /*
- * Single source of truth for ACCESSIBILITY.md §5 — server error → field mapping.
+ * Single source of truth for ACCESSIBILITY.md §5 - server error → field mapping.
  *
  * Given an ApolloError (or any error with a .graphQLErrors array carrying
  * extensions.code), return:

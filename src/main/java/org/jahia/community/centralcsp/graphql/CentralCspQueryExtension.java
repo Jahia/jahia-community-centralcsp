@@ -107,7 +107,7 @@ public class CentralCspQueryExtension {
         } catch (javax.jcr.AccessDeniedException e) {
             throw new CentralCspGraphQLException(CentralCspConstants.GQL_ERROR_ACCESS_DENIED, e.getMessage());
         } catch (CentralCspException e) {
-            LOGGER.warn("centralCspApplications failed for {}: kind={}", siteKey, e.getKind());
+            LOGGER.warn("centralCspApplications failed for {}: kind={}", siteKey, e.getKind(), e);
             return Collections.emptyList();
         } catch (Exception e) {
             LOGGER.error("centralCspApplications unexpected error for {}", siteKey, e);

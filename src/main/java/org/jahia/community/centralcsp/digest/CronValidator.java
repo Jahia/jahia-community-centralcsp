@@ -33,7 +33,7 @@ public final class CronValidator {
         }
         Date n2 = ce.getNextValidTimeAfter(n1);
         if (n2 == null) {
-            return; // single future fire — accept
+            return; // single future fire - accept
         }
         long deltaSec = (n2.getTime() - n1.getTime()) / 1000L;
         if (deltaSec < CentralCspConstants.MIN_DIGEST_INTERVAL_SECONDS) {

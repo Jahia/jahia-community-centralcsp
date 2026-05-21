@@ -5,7 +5,7 @@ import {Button, Field, Input, Typography} from '@jahia/moonstone';
 import styles from '../styles/CentralCsp.module.scss';
 
 /*
- * ACCESSIBILITY.md §4.2 + §4.9 + §4.10 — masked-write-only field pattern.
+ * ACCESSIBILITY.md §4.2 + §4.9 + §4.10 - masked-write-only field pattern.
  *
  * Two visual states:
  *   (a) hasValue=false → password input visible, accepts a new value
@@ -13,7 +13,7 @@ import styles from '../styles/CentralCsp.module.scss';
  *                         Clicking Replace swaps to (a) AND moves focus
  *                         into the newly-rendered input.
  *
- * The raw value is never re-rendered — caller only ever knows mask + hasValue.
+ * The raw value is never re-rendered - caller only ever knows mask + hasValue.
  */
 export function SecretField({
     id,

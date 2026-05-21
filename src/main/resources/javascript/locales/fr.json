@@ -28,7 +28,7 @@
     "enable": "Activer",
     "replace": "Remplacer",
     "clear": "Effacer",
-    "secretSet": "Défini — cliquez sur Remplacer pour changer",
+    "secretSet": "Défini - cliquez sur Remplacer pour changer",
     "loadingWorkspaces": "Chargement des espaces…",
     "loadingApplications": "Chargement des applications…",
     "opensInNewTab": "(ouvre dans un nouvel onglet)",
@@ -39,8 +39,8 @@
     },
     "apiKeyValidationStatus": {
       "ok": "Validée",
-      "unauthorized": "Non autorisée — clé rejetée",
-      "unreachable": "Injoignable — API ne répond pas",
+      "unauthorized": "Non autorisée - clé rejetée",
+      "unreachable": "Injoignable - API ne répond pas",
       "unvalidated": "Non encore validée"
     }
   },
@@ -63,8 +63,8 @@
     "listLabel": "Onglets CentralCSP"
   },
   "panel": {
-    "settingsHeading": "Paramètres — {{siteKey}}",
-    "violationsHeading": "Violations — {{siteKey}}",
+    "settingsHeading": "Paramètres - {{siteKey}}",
+    "violationsHeading": "Violations - {{siteKey}}",
     "settingsIntro": "Connectez ce site à une application CentralCSP et choisissez la diffusion des résumés."
   },
   "channelStatus": {
@@ -74,7 +74,7 @@
   },
   "hint": {
     "saveValidApiKeyFirst": "Enregistrez d'abord une clé API valide pour charger les espaces.",
-    "webhookUrl": "HTTPS uniquement — pas d'IP privée (politique SSRF).",
+    "webhookUrl": "HTTPS uniquement - pas d'IP privée (politique SSRF).",
     "slackWebhookUrl": "Doit commencer par https://hooks.slack.com/services/"
   },
   "cron": {
@@ -82,7 +82,7 @@
       "dailyAt": "Chaque jour à {{time}}",
       "hourlyAt": "Chaque heure à la minute {{minute}}",
       "custom": "Planification personnalisée : {{expr}}",
-      "unparsable": "Expression non interprétable — le serveur la validera."
+      "unparsable": "Expression non interprétable - le serveur la validera."
     }
   },
   "apiKey": {
@@ -104,7 +104,7 @@
     "fallbackHint": "Si vide, le résumé est envoyé à {{fallback}}."
   },
   "applications": {
-    "loadedAnnounce": "Applications chargées — {{count}} éléments"
+    "loadedAnnounce": "Applications chargées - {{count}} éléments"
   },
   "violations": {
     "loadingInitial": "Chargement des violations…",
@@ -161,7 +161,7 @@
       "notAllowed": "L'URL du webhook n'est pas autorisée par la politique SSRF."
     },
     "slackWebhookUrl": {
-      "notAllowed": "L'URL Slack n'est pas autorisée — elle doit commencer par https://hooks.slack.com/services/"
+      "notAllowed": "L'URL Slack n'est pas autorisée - elle doit commencer par https://hooks.slack.com/services/"
     },
     "permission": {
       "denied": "Vous n'avez pas la permission d'effectuer cette action."

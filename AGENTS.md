@@ -1,4 +1,4 @@
-# AGENTS.md — guidance for AI coding assistants
+# AGENTS.md - guidance for AI coding assistants
 
 This file is for future Claude/AI sessions working on the
 `jahia-community-centralcsp` module. Read this before changing anything.
@@ -6,19 +6,19 @@ This file is for future Claude/AI sessions working on the
 ## Project topology
 
 - **Java backend** (`src/main/java/org/jahia/community/centralcsp/`)
-  - `client/` — OkHttp-based CentralCSP API client + DTOs
-  - `service/` — `CentralCspSettingsService` (JCR read/write, system session)
-  - `digest/` — `CentralCspDigestJob` (Quartz `BackgroundJob`) and
+  - `client/` - OkHttp-based CentralCSP API client + DTOs
+  - `service/` - `CentralCspSettingsService` (JCR read/write, system session)
+  - `digest/` - `CentralCspDigestJob` (Quartz `BackgroundJob`) and
     `CentralCspDigestScheduler` (OSGi `@Component` that owns per-site
     triggers)
-  - `notification/` — `SsrfGuard`, `DigestPayload`, and `channel/` (Email,
+  - `notification/` - `SsrfGuard`, `DigestPayload`, and `channel/` (Email,
     Webhook, Slack channel implementations)
-  - `graphql/` — DXM GraphQL extensions (query + mutation)
+  - `graphql/` - DXM GraphQL extensions (query + mutation)
 - **JCR / CND** under `src/main/resources/META-INF/`
   (`definitions.cnd`, `spring/centralcsp-scheduler.xml`)
 - **React frontend** under `src/javascript/CentralCsp/`
   (Moonstone components, registered via `@jahia/ui-extender`,
-  exposed as a Module Federation remote — see `jahia.remotes` in
+  exposed as a Module Federation remote - see `jahia.remotes` in
   `package.json`)
 - **Cypress tests** under `tests/cypress/` driven by `tests/package.json`.
   Test stack uses Docker Compose with Mailpit (email assertions) and
@@ -26,14 +26,14 @@ This file is for future Claude/AI sessions working on the
 
 Authoritative documents already in the repo:
 
-- `SPEC.md` — the implementation spec (v2). This is the source of truth.
+- `SPEC.md` - the implementation spec (v2). This is the source of truth.
   Do not change behavior without updating it.
-- `SECURITY-REVIEW.md` — full threat model and accepted mitigations.
-- `SECURITY-FIXES.md` — the fixes already applied in response to the
+- `SECURITY-REVIEW.md` - full threat model and accepted mitigations.
+- `SECURITY-FIXES.md` - the fixes already applied in response to the
   review. Do not regress any of them.
-- `ACCESSIBILITY.md` — WCAG 2.1 AA checklist and screen-reader contract
+- `ACCESSIBILITY.md` - WCAG 2.1 AA checklist and screen-reader contract
   for the UI.
-- `BUILD-REPORT.md` — most recent build/scan summary.
+- `BUILD-REPORT.md` - most recent build/scan summary.
 
 ## Critical constraints
 
@@ -58,7 +58,7 @@ Authoritative documents already in the repo:
 4. **Test scaffolding edits are scoped to `tests/`.** Build steps invoked
    from `ci.build.sh`, fixtures, and Cypress code may be modified to
    stabilize tests, but production code under `src/main/` must not change
-   just to make a test pass — fix the test, or escalate.
+   just to make a test pass - fix the test, or escalate.
 5. **UI changes require accessibility-lead review.** Any modification to
    React components, ARIA wiring, focus management, copy that appears in
    the UI, or labels in `locales/{en,fr}.json` must be reviewed against
@@ -69,10 +69,10 @@ Authoritative documents already in the repo:
 
 From `tests/`:
 
-- `yarn run e2e:ci` — headless Cypress run. Prints terminal logs from the
+- `yarn run e2e:ci` - headless Cypress run. Prints terminal logs from the
   browser via `cypress-terminal-report`. This is the right command for
   CI-like reproduction and when you want logs.
-- `yarn run e2e:debug` — opens the Cypress GUI. Useful for stepping through
+- `yarn run e2e:debug` - opens the Cypress GUI. Useful for stepping through
   a flaky spec, but it does **not** print terminal logs in the same way.
 
 The full integration stack (`tests/docker-compose.yml`) brings up Jahia +

@@ -4,7 +4,7 @@ import styles from '../styles/CentralCsp.module.scss';
 import ChannelStatusBadge from './ChannelStatusBadge';
 
 /*
- * ACCESSIBILITY.md §4.6 — disclosure pattern, with the per-channel enable
+ * ACCESSIBILITY.md §4.6 - disclosure pattern, with the per-channel enable
  * toggle rendered as a SIBLING of the disclosure button (NEVER nested).
  *
  * - The disclosure <button>'s accessible name is the channel name only.
@@ -48,7 +48,7 @@ export function ChannelCard({
                         {name}
                     </button>
                 </h4>
-                {/* SIBLING of disclosure button — never nested inside it (§4.6) */}
+                {/* SIBLING of disclosure button - never nested inside it (§4.6) */}
                 <div className={styles.ccsp_card_header_meta}>
                     {statusLabel ? (
                         <span className={styles.ccsp_hint}>{statusLabel}</span>

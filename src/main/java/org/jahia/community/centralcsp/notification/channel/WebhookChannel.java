@@ -55,7 +55,7 @@ public class WebhookChannel implements NotificationChannel {
 
     @Activate
     void activate() {
-        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
+        // SEC-008: Deliberate - no redirects for outbound channel deliveries.
         // Outbound webhook receivers should expose stable endpoints; refusing
         // redirects eliminates open-redirect / signed-payload-replay vectors.
         this.client = new OkHttpClient.Builder()
@@ -63,7 +63,7 @@ public class WebhookChannel implements NotificationChannel {
                 .readTimeout(CentralCspConstants.DELIVERY_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .followRedirects(false)
                 .followSslRedirects(false)
-                // SEC-005: Pin DNS — single resolution, SSRF-filtered, fed to OkHttp.
+                // SEC-005: Pin DNS - single resolution, SSRF-filtered, fed to OkHttp.
                 .dns(new SafeDns())
                 .addInterceptor(new RedirectSsrfInterceptor())
                 .build();
@@ -120,7 +120,7 @@ public class WebhookChannel implements NotificationChannel {
     }
 
     private DeliveryResult executeWithRedirects(Request initial, Instant start, long t0) throws DeliveryException {
-        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
+        // SEC-008: Deliberate - no redirects for outbound channel deliveries.
         // A redirect would forward the signed JSON payload (HMAC-SHA256 over the body
         // with X-CentralCSP-Signature) to an attacker-chosen URL, enabling replay
         // against the legitimate receiver. Redirects are now treated as a failure.

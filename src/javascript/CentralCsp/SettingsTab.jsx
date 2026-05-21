@@ -18,7 +18,7 @@ import {
     SEND_CENTRALCSP_TEST_DIGEST
 } from './gql/queries';
 
-// Lightweight cron interpretation — covers the common shapes (Quartz 6-field).
+// Lightweight cron interpretation - covers the common shapes (Quartz 6-field).
 // Anything we cannot interpret falls back to the raw expression.
 function describeCron(expr, t) {
     if (!expr) {
@@ -32,7 +32,7 @@ function describeCron(expr, t) {
     }
 
     const [sec, min, hour, dom, mon, dow] = parts;
-    // Common: '0 0 H * * ?' — daily at H:00
+    // Common: '0 0 H * * ?' - daily at H:00
     if (sec === '0' && /^\d+$/.test(min) && /^\d+$/.test(hour) && dom === '*' && mon === '*' && dow === '?') {
         return t('cron.hint.dailyAt', {time: `${hour.padStart(2, '0')}:${min.padStart(2, '0')}`});
     }
@@ -49,7 +49,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     const {announcePolite, announceAssertive} = useLiveRegions();
     const {settings, loading, error, saving, update, refetch} = useCentralCspSettings(siteKey);
 
-    // Local form state — synced from server settings.
+    // Local form state - synced from server settings.
     const [apiKey, setApiKey] = useState('');
     const [editingApiKey, setEditingApiKey] = useState(false);
     const [workspaceId, setWorkspaceId] = useState(null);
@@ -71,7 +71,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     // Per-field error state.
     const [errors, setErrors] = useState({});
 
-    // Debounced cron hint — §4.5 ≥500ms throttle so AT is not spammed.
+    // Debounced cron hint - §4.5 ≥500ms throttle so AT is not spammed.
     const [cronHint, setCronHint] = useState('');
     const cronTimerRef = useRef(null);
     useEffect(() => {
@@ -104,7 +104,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
         setDigestCronExpression(settings.digestCronExpression || '0 0 8 * * ?');
         setDigestRecipients(settings.digestRecipients || []);
         setWebhookEnabled(Boolean(settings.webhookEnabled));
-        // SEC-006: never repopulate the raw webhook URL — the server only exposes the mask.
+        // SEC-006: never repopulate the raw webhook URL - the server only exposes the mask.
         // The form starts in "set" mode if a URL is configured; user must click Replace to edit.
         setWebhookUrl('');
         setEditingWebhookUrl(!settings.webhookUrlMask);
@@ -113,7 +113,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
         setSlackWebhookUrl('');
     }, [settings]);
 
-    // Workspaces / Applications — cascading dropdowns (§4.4).
+    // Workspaces / Applications - cascading dropdowns (§4.4).
     const hasValidKey = settings && settings.hasApiKey && settings.apiKeyValidationStatus === 'OK';
     const {data: workspacesData, loading: workspacesLoading} = useQuery(GET_CENTRALCSP_WORKSPACES, {
         variables: {siteKey},
@@ -166,7 +166,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     };
 
     const handleSave = async () => {
-        // Client-side validation (light) — server is authoritative.
+        // Client-side validation (light) - server is authoritative.
         const newErrors = {};
         if (!digestCronExpression.trim()) {
             newErrors.cron = t('errors.cron.required');
@@ -465,7 +465,7 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                             }
                         }}
                     />
-                    {/* §4.5 — hint lives in aria-live=polite, throttled ≥500ms */}
+                    {/* §4.5 - hint lives in aria-live=polite, throttled ≥500ms */}
                     <Typography
                         component="span"
                         variant="caption"

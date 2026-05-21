@@ -167,7 +167,7 @@ public class EmailChannel implements NotificationChannel {
         if (payload.getEscapedViolations().size() > max) {
             int more = payload.getEscapedViolations().size() - max;
             sb.append("<tr><td colspan=\"5\"><em>+ ").append(more)
-                    .append(" more — see UI for full list</em></td></tr>");
+                    .append(" more - see UI for full list</em></td></tr>");
         }
         return sb.toString();
     }

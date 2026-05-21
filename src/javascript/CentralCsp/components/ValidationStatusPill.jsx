@@ -5,13 +5,13 @@ import {Chip} from '@jahia/moonstone';
 import {Check, Cancel, Warning, Minimize} from '@jahia/moonstone/dist/icons';
 
 /*
- * ACCESSIBILITY.md §4.3 — role="status" carries the validation state for the
+ * ACCESSIBILITY.md §4.3 - role="status" carries the validation state for the
  * API key. Icon shape differs per state (check / cross / warning / dash) so
  * colour is not the sole carrier of meaning. role MUST NOT change after mount.
  *
  * Rendered via Moonstone <Chip>, which spreads arbitrary props onto its
  * outer <div>; role="status" is set explicitly so the announcement contract
- * is preserved. Icons are Moonstone SVG components marked aria-hidden — they
+ * is preserved. Icons are Moonstone SVG components marked aria-hidden - they
  * reinforce the colour-coded variant; the accessible name comes from the
  * translated label rendered inside the Chip.
  */

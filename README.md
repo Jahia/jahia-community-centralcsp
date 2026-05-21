@@ -15,9 +15,9 @@ inside Jahia without standing up a separate notification pipeline.
 
 - Three independently enableable notification channels sharing one digest
   payload:
-  - **Email** — one or more RFC 5322 recipients, one mail per recipient.
-  - **Webhook** — HTTPS POST with HMAC-SHA256 signed body.
-  - **Slack** — Incoming Webhook using Block Kit.
+  - **Email** - one or more RFC 5322 recipients, one mail per recipient.
+  - **Webhook** - HTTPS POST with HMAC-SHA256 signed body.
+  - **Slack** - Incoming Webhook using Block Kit.
 - Recent CSP violations listing surfaced in the site-admin UI (live-proxied
   from CentralCSP via the module's GraphQL extension).
 - Per-site digest scheduler backed by a Quartz `CronTrigger` (cron expression
@@ -27,16 +27,16 @@ inside Jahia without standing up a separate notification pipeline.
   registered under the standard Jahia site admin route.
 - API-key probe-on-save so administrators see immediately whether the key is
   accepted, unauthorized, or unreachable.
-- Secrets (API key, webhook secret, Slack URL) are never returned by GraphQL —
+- Secrets (API key, webhook secret, Slack URL) are never returned by GraphQL -
   only `hasX` flags and last-4 masks are exposed.
 
 ## Requirements
 
 - Jahia 8.2.x (parent POM `org.jahia.modules:jahia-modules:8.2.2.1`)
 - Java 11
-- Quartz 1.8.6 — provided by the Jahia platform (do not bundle Quartz 2.x; the
+- Quartz 1.8.6 - provided by the Jahia platform (do not bundle Quartz 2.x; the
   OSGi `Import-Package` is pinned to `org.quartz;version="[1.8,3)"`)
-- Node `v22.6.0` and Yarn `1.22.21` (classic) — installed automatically by the
+- Node `v22.6.0` and Yarn `1.22.21` (classic) - installed automatically by the
   `frontend-maven-plugin` during the Maven build
 - Jahia modules at runtime: `default`, `siteSettings`, `graphql-dxm-provider`
 
@@ -66,17 +66,17 @@ inside Jahia without standing up a separate notification pipeline.
 Open the **CentralCSP** entry in your site's administration menu. The
 Settings tab exposes:
 
-- **API key** — required; probed against CentralCSP on save. Stored as a
+- **API key** - required; probed against CentralCSP on save. Stored as a
   write-only secret (never returned by GraphQL).
-- **Workspace** and **Application** — picked from the live CentralCSP API
+- **Workspace** and **Application** - picked from the live CentralCSP API
   using the saved key.
-- **Digest schedule** — Quartz cron expression (default `0 0 8 * * ?` —
+- **Digest schedule** - Quartz cron expression (default `0 0 8 * * ?` -
   daily 08:00 server time).
-- **Email channel** — enable toggle plus a chip input for one or more
+- **Email channel** - enable toggle plus a chip input for one or more
   recipients (RFC 5322).
-- **Webhook channel** — enable toggle, HTTPS URL, and an HMAC-SHA256 shared
+- **Webhook channel** - enable toggle, HTTPS URL, and an HMAC-SHA256 shared
   secret (write-only).
-- **Slack channel** — enable toggle and a `https://hooks.slack.com/services/...`
+- **Slack channel** - enable toggle and a `https://hooks.slack.com/services/...`
   Incoming Webhook URL (write-only).
 
 The Violations tab lists recent violations for the configured application,
@@ -129,7 +129,7 @@ Useful frontend scripts at the repo root: `yarn build`, `yarn watch`,
   as a single `byte[]` to avoid encoding mismatches.
 - The API key is probed against CentralCSP on save so administrators see
   `OK`, `UNAUTHORIZED`, or `UNREACHABLE` before leaving the form.
-- Secrets are never returned by GraphQL — only `hasApiKey`, `apiKeyMasked`,
+- Secrets are never returned by GraphQL - only `hasApiKey`, `apiKeyMasked`,
   `hasWebhookSecret`, `webhookUrlMask`, and `slackWebhookUrlMask` are
   exposed.
 
@@ -144,5 +144,5 @@ before it lands.
 
 ## License
 
-MIT License — see [`LICENSE.txt`](./LICENSE.txt). The `<licenses>` block in
+MIT License - see [`LICENSE.txt`](./LICENSE.txt). The `<licenses>` block in
 `pom.xml` mirrors this declaration.

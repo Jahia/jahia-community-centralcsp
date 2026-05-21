@@ -3,7 +3,7 @@ import {GET_CENTRALCSP_SETTINGS, UPDATE_CENTRALCSP_SETTINGS} from '../gql/querie
 
 /**
  * Wraps the read-and-write of a site's CentralCSP settings.
- * Cache strategy: refetchQueries after a mutation (matches securitytxt) —
+ * Cache strategy: refetchQueries after a mutation (matches securitytxt) -
  * simple, correct, no manual writeQuery gymnastics for fields that depend
  * on server-side computation (effectiveRecipients, masks, validation status).
  */

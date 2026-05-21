@@ -28,7 +28,7 @@ import java.util.Locale;
  * are required: production deployments never set {@code jahia.module.dev=true},
  * so the override is impossible there. Scheme (HTTPS-only in prod) and DNS-failure
  * checks still run. For test convenience, when the dev-mode bypass triggers for
- * a host literal, the {@code https} scheme requirement is relaxed too — without
+ * a host literal, the {@code https} scheme requirement is relaxed too - without
  * this, in-cluster {@code http://wiremock:8080} would still be rejected.
  */
 public final class SsrfGuard {
@@ -111,7 +111,7 @@ public final class SsrfGuard {
      * SEC-005: Single-resolution DNS pinning helper. Resolves the host, filters
      * forbidden addresses, and returns the remaining safe addresses. The caller
      * (an OkHttp {@code Dns} implementation) hands these back to OkHttp, which
-     * connects to one of them — eliminating the TOCTOU window between
+     * connects to one of them - eliminating the TOCTOU window between
      * validation-time resolution and connect-time resolution (DNS rebinding).
      *
      * @throws SsrfBlockedException if the host fails literal/scheme checks or
@@ -163,7 +163,7 @@ public final class SsrfGuard {
         if (addr.isSiteLocalAddress()) return true; // RFC1918 v4
         if (addr.isMulticastAddress()) return true;
         byte[] b = addr.getAddress();
-        // SEC-007: IPv4-mapped IPv6 (::ffff:a.b.c.d) — unwrap and re-check the v4 portion.
+        // SEC-007: IPv4-mapped IPv6 (::ffff:a.b.c.d) - unwrap and re-check the v4 portion.
         if (b.length == 16) {
             boolean isMapped = true;
             for (int i = 0; i < 10; i++) {
@@ -189,7 +189,7 @@ public final class SsrfGuard {
         int o2 = b[2] & 0xFF;
         // Broadcast 255.255.255.255
         if (o0 == 255 && o1 == 255 && o2 == 255 && (b[3] & 0xFF) == 255) return true;
-        // 0.0.0.0/8 — entire block routes to local host on Linux.
+        // 0.0.0.0/8 - entire block routes to local host on Linux.
         if (o0 == 0) return true;
         // RFC 6598 100.64.0.0/10 (carrier-grade NAT)
         if (o0 == 100 && (o1 & 0xC0) == 0x40) return true;

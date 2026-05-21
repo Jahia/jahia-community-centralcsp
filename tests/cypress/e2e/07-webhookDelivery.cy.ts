@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('07 — webhook delivery', () => {
+describe('07 - webhook delivery', () => {
     const siteKey = 'digitall'
     const secret = 'top-secret-shared'
     // eslint-disable-next-line @typescript-eslint/no-var-requires

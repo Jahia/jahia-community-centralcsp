@@ -1,6 +1,6 @@
 import { DocumentNode } from 'graphql'
 
-describe('05 — digest dry run via email channel', () => {
+describe('05 - digest dry run via email channel', () => {
     const siteKey = 'digitall'
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const updateMutation: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/updateCentralCspSettings.graphql')
