@@ -13,6 +13,16 @@ public final class CentralCspConstants {
     public static final String DEFAULT_API_BASE_URL = "https://api.centralcsp.com";
     public static final String API_BASE_URL_OVERRIDE_PROPERTY = "org.jahia.community.centralcsp.apiBaseUrl";
     public static final String DEV_MODE_PROPERTY = "jahia.module.dev";
+    /**
+     * Dev-mode-only system property. When set together with
+     * {@code jahia.module.dev=true}, outbound webhook deliveries whose host
+     * appears in {@link org.jahia.community.centralcsp.notification.SsrfGuard#TEST_HOSTS_ALLOWLIST_PROPERTY}
+     * are rewritten to {@code http://<host>:<port>} so that integration test
+     * targets (WireMock, …) which cannot serve TLS on the configured port still
+     * receive the request. Production never sets {@code jahia.module.dev=true},
+     * so this override is impossible there.
+     */
+    public static final String DEV_WEBHOOK_PORT_PROPERTY = "org.jahia.community.centralcsp.testWebhookPort";
 
     public static final int DEFAULT_HTTP_TIMEOUT_SECONDS = 15;
     public static final int PROBE_TIMEOUT_SECONDS = 10;
@@ -55,4 +65,5 @@ public final class CentralCspConstants {
     public static final String GQL_ERROR_INVALID_CRON = "INVALID_CRON";
     public static final String GQL_ERROR_INVALID_RECIPIENT = "INVALID_RECIPIENT";
     public static final String GQL_ERROR_ACCESS_DENIED = "ACCESS_DENIED";
+    public static final String GQL_ERROR_INVALID_ID = "INVALID_ID";
 }

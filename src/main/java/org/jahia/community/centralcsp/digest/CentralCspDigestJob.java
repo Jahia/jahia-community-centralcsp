@@ -12,9 +12,9 @@ import org.jahia.community.centralcsp.service.CentralCspSettingsService;
 import org.jahia.community.centralcsp.service.model.SiteSettings;
 import org.jahia.osgi.BundleUtils;
 import org.jahia.services.scheduler.BackgroundJob;
-import org.quartz.DisallowConcurrentExecution;
 import org.quartz.JobDataMap;
 import org.quartz.JobExecutionContext;
+import org.quartz.StatefulJob;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,9 +24,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/** Background job that pulls the next batch of CSP violations and dispatches the digest. */
-@DisallowConcurrentExecution
-public class CentralCspDigestJob extends BackgroundJob {
+// Quartz 1.x: implement StatefulJob to prevent concurrent execution of the same job
+// (Quartz 2 @DisallowConcurrentExecution is not available in 1.8.6).
+public class CentralCspDigestJob extends BackgroundJob implements StatefulJob {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CentralCspDigestJob.class);
 
@@ -58,7 +58,7 @@ public class CentralCspDigestJob extends BackgroundJob {
         runOnce(siteKey, testMode, targets, settingsService, client, dispatcher);
     }
 
-    public static void runOnce(String siteKey, boolean testMode, Collection<String> targets,
+    public static NotificationDispatcher.DigestRunOutcome runOnce(String siteKey, boolean testMode, Collection<String> targets,
                                CentralCspSettingsService settingsService,
                                CentralCspClient client,
                                NotificationDispatcher dispatcher) {
@@ -67,14 +67,14 @@ public class CentralCspDigestJob extends BackgroundJob {
             String apiKey = settingsService.readApiKey(siteKey);
             if (StringUtils.isBlank(apiKey) || StringUtils.isBlank(s.getApplicationId())) {
                 LOGGER.debug("Site {} missing apiKey or applicationId; skipping digest", siteKey);
-                return;
+                return null;
             }
 
             // First-run guard: if no cursor, set to now-60s and skip dispatch this tick (unless test).
             if (s.getLastCursor() == null && !testMode) {
                 settingsService.advanceCursor(siteKey, Instant.now().minusSeconds(60));
                 LOGGER.info("Initialised CentralCSP cursor for site {}; first dispatch on next tick", siteKey);
-                return;
+                return null;
             }
 
             Instant after = testMode
@@ -107,19 +107,23 @@ public class CentralCspDigestJob extends BackgroundJob {
                 page = client.listViolationsSince(apiKey, s.getApplicationId(), after);
             } catch (CentralCspException e) {
                 LOGGER.warn("Site {}: CentralCSP fetch failed: kind={}, status={}", siteKey, e.getKind(), e.getHttpStatus());
-                settingsService.recordDigestRun(siteKey, CentralCspConstants.DIGEST_STATUS_FAILURE,
-                        "fetch_" + e.getKind() + (e.getHttpStatus() > 0 ? "_" + e.getHttpStatus() : ""),
-                        null);
-                return;
+                if (!testMode) {
+                    settingsService.recordDigestRun(siteKey, CentralCspConstants.DIGEST_STATUS_FAILURE,
+                            "fetch_" + e.getKind() + (e.getHttpStatus() > 0 ? "_" + e.getHttpStatus() : ""),
+                            null);
+                    return null;
+                }
+                // Test mode: synthesise an empty page so the user-triggered "send test" still
+                // exercises every configured channel and returns per-channel statuses.
+                page = new CspViolationPage();
+                page.data = java.util.Collections.emptyList();
             }
 
             List<CspViolation> violations = page.getData();
-            if (violations.isEmpty()) {
-                if (!testMode) {
-                    settingsService.recordDigestRun(siteKey, CentralCspConstants.DIGEST_STATUS_EMPTY, null, null);
-                }
+            if (violations.isEmpty() && !testMode) {
+                settingsService.recordDigestRun(siteKey, CentralCspConstants.DIGEST_STATUS_EMPTY, null, null);
                 LOGGER.debug("Site {}: empty CentralCSP page; not dispatching", siteKey);
-                return;
+                return null;
             }
 
             // Build canonical payload (HTML-escapes at construction).
@@ -155,8 +159,10 @@ public class CentralCspDigestJob extends BackgroundJob {
                     settingsService.advanceCursor(siteKey, payload.getWindowTo());
                 }
             }
+            return outcome;
         } catch (Exception e) {
             LOGGER.error("CentralCSP digest run failed for site {}", siteKey, e);
+            return null;
         }
     }
 

@@ -25,6 +25,7 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * OkHttp-based client for the CentralCSP API.
@@ -82,8 +83,18 @@ public class CentralCspClient {
     }
 
     public List<Application> listApplications(String apiKey, String workspaceId) throws CentralCspException {
-        final String url = baseUrl() + "/workspaces/" + urlSegment(workspaceId) + "/applications";
-        try (Response resp = call(httpClient, apiKey, url)) {
+        // SEC-009: validate workspaceId shape; use addPathSegment for proper encoding.
+        requireValidId(workspaceId, "workspaceId");
+        HttpUrl base = HttpUrl.parse(baseUrl());
+        if (base == null) {
+            throw new CentralCspException(CentralCspException.Kind.INVALID_URL, "Invalid base URL");
+        }
+        HttpUrl url = base.newBuilder()
+                .addPathSegment("workspaces")
+                .addPathSegment(workspaceId)
+                .addPathSegment("applications")
+                .build();
+        try (Response resp = call(httpClient, apiKey, url.toString())) {
             ensureOk(resp);
             return Arrays.asList(MAPPER.readValue(safeBody(resp), Application[].class));
         } catch (IOException e) {
@@ -93,10 +104,17 @@ public class CentralCspClient {
 
     public CspViolationPage listViolations(String apiKey, String applicationId, Instant after, int limit)
             throws CentralCspException {
-        HttpUrl base = HttpUrl.parse(baseUrl() + "/applications/" + urlSegment(applicationId) + "/violations");
-        if (base == null) {
+        // SEC-009: validate applicationId shape; use addPathSegment for proper encoding.
+        requireValidId(applicationId, "applicationId");
+        HttpUrl rootBase = HttpUrl.parse(baseUrl());
+        if (rootBase == null) {
             throw new CentralCspException(CentralCspException.Kind.INVALID_URL, "Invalid base URL");
         }
+        HttpUrl base = rootBase.newBuilder()
+                .addPathSegment("applications")
+                .addPathSegment(applicationId)
+                .addPathSegment("violations")
+                .build();
         HttpUrl.Builder b = base.newBuilder();
         if (after != null) {
             b.addQueryParameter("after", after.toString());
@@ -184,9 +202,20 @@ public class CentralCspClient {
         return body == null ? "" : body.string();
     }
 
-    private String urlSegment(String s) {
-        // Path-segment encoding via OkHttp HttpUrl: encode via builder if non-trivial. Simple here.
-        return s == null ? "" : s.replace("/", "");
+    // SEC-009: allowlist for CentralCSP ID path segments. Rejects empty, oversized,
+    // and reserved-character payloads (e.g. "..", ";", "?param=", "/x/y").
+    private static final Pattern VALID_ID = Pattern.compile("^[A-Za-z0-9_-]{1,128}$");
+
+    private static void requireValidId(String s, String name) throws CentralCspException {
+        if (s == null || !VALID_ID.matcher(s).matches()) {
+            throw new CentralCspException(CentralCspException.Kind.INVALID_URL,
+                    "Invalid " + name + " (must match [A-Za-z0-9_-]{1,128})");
+        }
+    }
+
+    /** Exposed for the mutation layer to pre-validate IDs before persistence. */
+    public static boolean isValidId(String s) {
+        return s != null && VALID_ID.matcher(s).matches();
     }
 
     @Override
@@ -194,7 +223,14 @@ public class CentralCspClient {
         return "CentralCspClient{baseUrl=" + CentralCspConstants.DEFAULT_API_BASE_URL + "}";
     }
 
-    /** Refuses non-HTTPS hops unless an http base URL was explicitly configured AND dev mode is on. */
+    /**
+     * SEC-003: Refuses non-HTTPS hops unless:
+     *   (a) dev mode is on, AND
+     *   (b) an http base URL override is configured, AND
+     *   (c) the request's origin (scheme://host:port) matches the configured override origin.
+     * This prevents an enabled dev-mode flag from globally relaxing HTTPS for arbitrary URLs
+     * (e.g. URLs built from CentralCSP-returned data in future code paths).
+     */
     private static final class HttpsOnlyInterceptor implements Interceptor {
         @Override
         public Response intercept(Chain chain) throws IOException {
@@ -203,6 +239,17 @@ public class CentralCspClient {
             if (!"https".equalsIgnoreCase(url.scheme())) {
                 if (!Boolean.getBoolean(CentralCspConstants.DEV_MODE_PROPERTY)) {
                     throw new IOException("Non-HTTPS URL refused: scheme=" + url.scheme());
+                }
+                String override = System.getProperty(CentralCspConstants.API_BASE_URL_OVERRIDE_PROPERTY);
+                if (StringUtils.isBlank(override)) {
+                    throw new IOException("Non-HTTPS URL refused: no override configured");
+                }
+                HttpUrl overrideUrl = HttpUrl.parse(override);
+                if (overrideUrl == null
+                        || !overrideUrl.scheme().equalsIgnoreCase(url.scheme())
+                        || !overrideUrl.host().equalsIgnoreCase(url.host())
+                        || overrideUrl.port() != url.port()) {
+                    throw new IOException("Non-HTTPS URL refused: origin does not match override");
                 }
             }
             return chain.proceed(req);

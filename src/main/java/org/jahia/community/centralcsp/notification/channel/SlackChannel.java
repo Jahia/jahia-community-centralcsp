@@ -40,11 +40,14 @@ public class SlackChannel implements NotificationChannel {
 
     @Activate
     void activate() {
+        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
         this.client = new OkHttpClient.Builder()
                 .connectTimeout(CentralCspConstants.DELIVERY_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(CentralCspConstants.DELIVERY_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .followRedirects(false)
                 .followSslRedirects(false)
+                // SEC-005: DNS pinning via the same SSRF-filtered resolver as WebhookChannel.
+                .dns(new WebhookChannel.SafeDns())
                 .build();
     }
 
@@ -175,11 +178,16 @@ public class SlackChannel implements NotificationChannel {
 
     private static String toS(Instant i) { return i == null ? null : i.toString(); }
 
+    /** SEC-012: size-capped read — never load more than MAX_RESPONSE_BYTES into memory. */
     private static String safeBodySnippet(Response resp) {
         try {
             ResponseBody body = resp.body();
             if (body == null) return "";
-            byte[] bytes = body.bytes();
+            okio.BufferedSource src = body.source();
+            src.request(CentralCspConstants.MAX_RESPONSE_BYTES);
+            okio.Buffer head = src.getBuffer().clone();
+            long n = Math.min(head.size(), CentralCspConstants.MAX_RESPONSE_BYTES);
+            byte[] bytes = head.readByteArray(n);
             int len = Math.min(bytes.length, 200);
             return new String(bytes, 0, len, StandardCharsets.UTF_8)
                     .replaceAll("[\\r\\n]", " ");

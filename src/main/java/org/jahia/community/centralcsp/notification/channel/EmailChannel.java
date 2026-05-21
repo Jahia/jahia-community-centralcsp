@@ -85,10 +85,20 @@ public class EmailChannel implements NotificationChannel {
         String htmlBody = renderTemplate("/email-templates/digest.html.template", payload, true, testBanner);
         String textBody = renderTemplate("/email-templates/digest.text.template", payload, false, testBanner);
 
-        try {
-            mailService.sendMessage(sender, String.join(",", recipients), null, null, subject, textBody, htmlBody);
-        } catch (Exception e) {
-            LOGGER.warn("Email delivery failed for site {}: {}", settings.getSiteKey(), e.getClass().getSimpleName());
+        // SEC-002: Per SPEC §9.7, never concatenate recipients into a single string;
+        // send one message per recipient to eliminate any header-injection vector.
+        Exception lastFailure = null;
+        int sent = 0;
+        for (String to : recipients) {
+            try {
+                mailService.sendMessage(sender, to, null, null, subject, textBody, htmlBody);
+                sent++;
+            } catch (Exception e) {
+                lastFailure = e;
+                LOGGER.warn("Email delivery failed for site {}: {}", settings.getSiteKey(), e.getClass().getSimpleName());
+            }
+        }
+        if (sent == 0 && lastFailure != null) {
             throw new DeliveryException("email_send_failed");
         }
         return DeliveryResult.success(name(), start, (System.nanoTime() - t0) / 1_000_000L, 0);

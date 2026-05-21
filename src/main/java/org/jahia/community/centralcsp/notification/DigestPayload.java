@@ -67,13 +67,17 @@ public final class DigestPayload {
         private boolean test;
 
         public Builder siteKey(String v) { this.siteKey = v; return this; }
-        public Builder siteName(String v) { this.siteName = v; return this; }
-        public Builder applicationId(String v) { this.applicationId = v; return this; }
-        public Builder applicationName(String v) { this.applicationName = v; return this; }
+        // SEC-001: HTML-escape siteName/applicationName before storing; they
+        // are substituted directly into the HTML email body without further escaping.
+        public Builder siteName(String v) { this.siteName = htmlEscape(v); return this; }
+        public Builder applicationId(String v) { this.applicationId = stripControl(v); return this; }
+        public Builder applicationName(String v) { this.applicationName = htmlEscape(v); return this; }
         public Builder windowFrom(Instant v) { this.windowFrom = v; return this; }
         public Builder windowTo(Instant v) { this.windowTo = v; return this; }
         public Builder totalCount(int v) { this.totalCount = v; return this; }
-        public Builder linkBackUrl(String v) { this.linkBackUrl = v; return this; }
+        // SEC-001: Validate link URL scheme. Reject javascript:/data:/vbscript: etc.
+        // Only allow http(s) or relative paths (path-only URLs starting with '/').
+        public Builder linkBackUrl(String v) { this.linkBackUrl = sanitizeLinkUrl(v); return this; }
         public Builder test(boolean v) { this.test = v; return this; }
 
         /** Adds a violation, HTML-escaping every untrusted string. */
@@ -105,6 +109,22 @@ public final class DigestPayload {
     public static String htmlEscape(String s) {
         if (s == null) return null;
         return StringEscapeUtils.escapeHtml4(stripControl(s));
+    }
+
+    /**
+     * SEC-001: Sanitizes a link URL for safe HTML href insertion. Only http(s)
+     * absolute URLs and relative path URLs (starting with '/') are accepted;
+     * anything else (e.g. javascript:, data:, vbscript:) returns null.
+     * The returned value is HTML-attribute-escaped.
+     */
+    public static String sanitizeLinkUrl(String url) {
+        if (url == null) return null;
+        String s = stripControl(url).trim();
+        if (s.isEmpty()) return "";
+        String lower = s.toLowerCase(java.util.Locale.ROOT);
+        boolean ok = lower.startsWith("https://") || lower.startsWith("http://") || s.startsWith("/");
+        if (!ok) return "";
+        return StringEscapeUtils.escapeHtml4(s);
     }
 
     /** Strips CR/LF and other control characters that could be used to inject headers or break formats. */

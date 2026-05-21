@@ -10,19 +10,19 @@ import java.util.List;
 @GraphQLName("GqlCentralCspTestDigestResult")
 public class GqlCentralCspTestDigestResult {
 
-    private final boolean triggered;
-    private final List<GqlCentralCspChannelStatus> perChannel;
+    private final boolean success;
+    private final List<GqlCentralCspChannelStatus> channelStatuses;
 
-    public GqlCentralCspTestDigestResult(boolean triggered, List<GqlCentralCspChannelStatus> perChannel) {
-        this.triggered = triggered;
-        this.perChannel = perChannel == null ? Collections.emptyList() : perChannel;
+    public GqlCentralCspTestDigestResult(boolean success, List<GqlCentralCspChannelStatus> channelStatuses) {
+        this.success = success;
+        this.channelStatuses = channelStatuses == null ? Collections.emptyList() : channelStatuses;
     }
 
     @GraphQLField
     @GraphQLNonNull
-    public Boolean getTriggered() { return triggered; }
+    public Boolean getSuccess() { return success; }
 
     @GraphQLField
     @GraphQLNonNull
-    public List<GqlCentralCspChannelStatus> getPerChannel() { return perChannel; }
+    public List<GqlCentralCspChannelStatus> getChannelStatuses() { return channelStatuses; }
 }

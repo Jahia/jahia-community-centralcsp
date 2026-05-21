@@ -123,6 +123,14 @@ public class CentralCspMutationExtension {
                 patch.apiKey = apiKey;
             }
 
+            // SEC-009: validate workspace/application IDs against an allowlist before persisting.
+            if (StringUtils.isNotBlank(workspaceId) && !CentralCspClient.isValidId(workspaceId)) {
+                throw new CentralCspGraphQLException(CentralCspConstants.GQL_ERROR_INVALID_ID, "workspaceId");
+            }
+            if (StringUtils.isNotBlank(applicationId) && !CentralCspClient.isValidId(applicationId)) {
+                throw new CentralCspGraphQLException(CentralCspConstants.GQL_ERROR_INVALID_ID, "applicationId");
+            }
+
             // 5. Persist the rest
             patch.workspaceId = workspaceId;
             patch.workspaceName = workspaceName;
@@ -151,8 +159,10 @@ public class CentralCspMutationExtension {
         } catch (javax.jcr.AccessDeniedException e) {
             throw new CentralCspGraphQLException(CentralCspConstants.GQL_ERROR_ACCESS_DENIED, e.getMessage());
         } catch (Exception e) {
-            LOGGER.error("updateCentralCspSettings failed for site {}", siteKey, e);
-            throw new CentralCspGraphQLException("INTERNAL_ERROR", e.getClass().getSimpleName());
+            // SEC-010: log details server-side; return a constant detail to the caller
+            // so implementation classes (NPE, ItemNotFound, etc.) cannot fingerprint the backend.
+            LOGGER.error("updateCentralCspSettings failed for site {} ({})", siteKey, e.getClass().getSimpleName(), e);
+            throw new CentralCspGraphQLException("INTERNAL_ERROR", "internal_error");
         }
     }
 
@@ -200,15 +210,14 @@ public class CentralCspMutationExtension {
             @GraphQLName("channels") List<String> channels) {
         try {
             CentralCspPermissions.requireSiteAdmin(siteKey);
-            CentralCspDigestJob.runOnce(siteKey, true,
-                    channels == null ? Collections.emptyList() : channels,
+            List<String> targets = channels == null ? Collections.emptyList() : channels;
+            NotificationDispatcher.DigestRunOutcome outcome = CentralCspDigestJob.runOnce(siteKey, true,
+                    targets,
                     service(),
                     BundleUtils.getOsgiService(CentralCspClient.class, null),
                     BundleUtils.getOsgiService(NotificationDispatcher.class, null));
-            // After the test run, channelStatuses on the site reflect the latest result.
             SiteSettings s = service().read(siteKey);
-            List<GqlCentralCspChannelStatus> perChannel = new GqlCentralCspSettings(s, computeEffective(s))
-                    .getChannelStatuses();
+            List<GqlCentralCspChannelStatus> perChannel = buildLiveChannelStatuses(s, outcome);
             return new GqlCentralCspTestDigestResult(true, perChannel);
         } catch (javax.jcr.AccessDeniedException e) {
             throw new CentralCspGraphQLException(CentralCspConstants.GQL_ERROR_ACCESS_DENIED, e.getMessage());
@@ -216,6 +225,43 @@ public class CentralCspMutationExtension {
             LOGGER.error("sendCentralCspTestDigest failed for {}", siteKey, e);
             return new GqlCentralCspTestDigestResult(false, Collections.emptyList());
         }
+    }
+
+    /**
+     * Build the per-channel status list for a test digest response. Uses the live
+     * dispatcher outcome (since test runs do NOT persist channelStatuses on the
+     * site node) and falls back to the persisted view for channels that were not
+     * dispatched in this run, so the UI always sees an entry per configured channel.
+     */
+    private static List<GqlCentralCspChannelStatus> buildLiveChannelStatuses(SiteSettings s,
+                                                                             NotificationDispatcher.DigestRunOutcome outcome) {
+        List<GqlCentralCspChannelStatus> persisted = new GqlCentralCspSettings(s, computeEffective(s))
+                .getChannelStatuses();
+        if (outcome == null || outcome.getPerChannel() == null || outcome.getPerChannel().isEmpty()) {
+            return persisted;
+        }
+        java.util.Map<String, org.jahia.community.centralcsp.notification.DeliveryResult> byName =
+                new java.util.HashMap<>();
+        for (org.jahia.community.centralcsp.notification.DeliveryResult r : outcome.getPerChannel()) {
+            byName.put(r.getChannelName(), r);
+        }
+        List<GqlCentralCspChannelStatus> out = new ArrayList<>(persisted.size());
+        for (GqlCentralCspChannelStatus c : persisted) {
+            org.jahia.community.centralcsp.notification.DeliveryResult live = byName.get(c.getName());
+            if (live == null) {
+                out.add(c);
+            } else {
+                String at = live.getAttemptedAt() == null ? null
+                        : java.time.format.DateTimeFormatter.ISO_INSTANT.format(live.getAttemptedAt());
+                out.add(new GqlCentralCspChannelStatus(
+                        c.getName(),
+                        c.getEnabled(),
+                        at,
+                        live.isSuccess() ? CentralCspConstants.DIGEST_STATUS_SUCCESS : CentralCspConstants.DIGEST_STATUS_FAILURE,
+                        live.getRedactedError()));
+            }
+        }
+        return out;
     }
 
     @GraphQLField

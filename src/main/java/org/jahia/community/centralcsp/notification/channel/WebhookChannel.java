@@ -1,6 +1,7 @@
 package org.jahia.community.centralcsp.notification.channel;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import okhttp3.Dns;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
@@ -26,6 +27,8 @@ import org.slf4j.LoggerFactory;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -52,11 +55,16 @@ public class WebhookChannel implements NotificationChannel {
 
     @Activate
     void activate() {
+        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
+        // Outbound webhook receivers should expose stable endpoints; refusing
+        // redirects eliminates open-redirect / signed-payload-replay vectors.
         this.client = new OkHttpClient.Builder()
                 .connectTimeout(CentralCspConstants.DELIVERY_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(CentralCspConstants.DELIVERY_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .followRedirects(false)
                 .followSslRedirects(false)
+                // SEC-005: Pin DNS — single resolution, SSRF-filtered, fed to OkHttp.
+                .dns(new SafeDns())
                 .addInterceptor(new RedirectSsrfInterceptor())
                 .build();
     }
@@ -83,10 +91,19 @@ public class WebhookChannel implements NotificationChannel {
         } catch (SsrfGuard.SsrfBlockedException e) {
             throw new DeliveryException("url_blocked:" + e.getReason());
         }
+        // Dev-mode test rewrite: integration test sinks (WireMock, …) typically
+        // listen on a single non-TLS port that does not match the URL's implicit
+        // port. When both jahia.module.dev=true AND the URL's host appears in the
+        // dev hosts allowlist, redirect the delivery to http://<host>:<testPort>
+        // (keeping the path/query intact). Both gates are required; production
+        // never sets jahia.module.dev=true, so this is impossible there.
+        url = devModeTestRewrite(url);
 
         byte[] body = buildBody(payload, settings);
         long timestamp = Instant.now().getEpochSecond();
-        String sig = hmacSha256Hex(settings.getWebhookSecret(), timestamp + "." + new String(body, StandardCharsets.UTF_8));
+        // SEC-004: Compute HMAC over a single byte[] to avoid String round-trip
+        // (no encoding ambiguity, no extra heap retention of the body as String).
+        String sig = hmacSha256Hex(settings.getWebhookSecret(), buildSigningInput(timestamp, body));
 
         Request req = new Request.Builder()
                 .url(url)
@@ -103,35 +120,54 @@ public class WebhookChannel implements NotificationChannel {
     }
 
     private DeliveryResult executeWithRedirects(Request initial, Instant start, long t0) throws DeliveryException {
-        Request current = initial;
-        for (int hop = 0; hop <= CentralCspConstants.MAX_REDIRECTS; hop++) {
-            try (Response resp = client.newCall(current).execute()) {
-                int code = resp.code();
-                if (code >= 300 && code < 400) {
-                    String loc = resp.header("Location");
-                    if (loc == null) {
-                        throw new DeliveryException("redirect_without_location:" + code, code, null);
-                    }
-                    HttpUrl next;
-                    try {
-                        next = SsrfGuard.validate(loc);
-                    } catch (SsrfGuard.SsrfBlockedException e) {
-                        throw new DeliveryException("redirect_blocked:" + e.getReason(), code, null);
-                    }
-                    current = current.newBuilder().url(next).build();
-                    continue;
-                }
-                if (code >= 200 && code < 300) {
-                    return DeliveryResult.success(name(), start,
-                            (System.nanoTime() - t0) / 1_000_000L, code);
-                }
-                String snippet = safeBodySnippet(resp);
-                throw new DeliveryException("http_" + code + ":" + snippet, code, null);
-            } catch (IOException e) {
-                throw new DeliveryException("network_error", 0, e);
+        // SEC-008: Deliberate — no redirects for outbound channel deliveries.
+        // A redirect would forward the signed JSON payload (HMAC-SHA256 over the body
+        // with X-CentralCSP-Signature) to an attacker-chosen URL, enabling replay
+        // against the legitimate receiver. Redirects are now treated as a failure.
+        try (Response resp = client.newCall(initial).execute()) {
+            int code = resp.code();
+            if (code >= 300 && code < 400) {
+                throw new DeliveryException("redirect_refused:" + code, code, null);
             }
+            if (code >= 200 && code < 300) {
+                return DeliveryResult.success(name(), start,
+                        (System.nanoTime() - t0) / 1_000_000L, code);
+            }
+            String snippet = safeBodySnippet(resp);
+            throw new DeliveryException("http_" + code + ":" + snippet, code, null);
+        } catch (IOException e) {
+            throw new DeliveryException("network_error", 0, e);
         }
-        throw new DeliveryException("too_many_redirects");
+    }
+
+    /**
+     * Rewrites the delivery URL to {@code http://<host>:<testPort>/<path>} when:
+     * (1) {@code jahia.module.dev=true}, (2) the host is in the
+     * {@code testHostsAllowlist}, and (3) {@code testWebhookPort} is set.
+     * Otherwise returns the URL unchanged. Production never trips this branch.
+     */
+    private static HttpUrl devModeTestRewrite(HttpUrl url) {
+        if (url == null) return null;
+        if (!"true".equalsIgnoreCase(System.getProperty(CentralCspConstants.DEV_MODE_PROPERTY))) {
+            return url;
+        }
+        if (!SsrfGuard.isDevAllowlistedHost(url.host())) {
+            return url;
+        }
+        String portStr = System.getProperty(CentralCspConstants.DEV_WEBHOOK_PORT_PROPERTY);
+        if (StringUtils.isBlank(portStr)) {
+            return url;
+        }
+        int port;
+        try {
+            port = Integer.parseInt(portStr.trim());
+        } catch (NumberFormatException e) {
+            return url;
+        }
+        if (port <= 0 || port > 65535) {
+            return url;
+        }
+        return url.newBuilder().scheme("http").port(port).build();
     }
 
     private byte[] buildBody(DigestPayload payload, SiteSettings settings) throws DeliveryException {
@@ -179,11 +215,20 @@ public class WebhookChannel implements NotificationChannel {
         }
     }
 
-    private static String hmacSha256Hex(String secret, String input) throws DeliveryException {
+    private static byte[] buildSigningInput(long timestamp, byte[] body) {
+        byte[] tsBytes = Long.toString(timestamp).getBytes(StandardCharsets.US_ASCII);
+        byte[] out = new byte[tsBytes.length + 1 + body.length];
+        System.arraycopy(tsBytes, 0, out, 0, tsBytes.length);
+        out[tsBytes.length] = (byte) '.';
+        System.arraycopy(body, 0, out, tsBytes.length + 1, body.length);
+        return out;
+    }
+
+    private static String hmacSha256Hex(String secret, byte[] input) throws DeliveryException {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
-            byte[] out = mac.doFinal(input.getBytes(StandardCharsets.UTF_8));
+            byte[] out = mac.doFinal(input);
             StringBuilder sb = new StringBuilder(out.length * 2);
             for (byte b : out) {
                 sb.append(String.format(Locale.ROOT, "%02x", b & 0xff));
@@ -194,16 +239,44 @@ public class WebhookChannel implements NotificationChannel {
         }
     }
 
+    /**
+     * SEC-012: Reads at most {@link CentralCspConstants#MAX_RESPONSE_BYTES} from the
+     * response body and returns up to 200 chars with CR/LF stripped. A multi-GB body
+     * from a hostile or misconfigured receiver no longer exhausts the JVM heap.
+     */
     private static String safeBodySnippet(Response resp) {
         try {
             ResponseBody body = resp.body();
             if (body == null) return "";
-            byte[] bytes = body.bytes();
+            okio.BufferedSource src = body.source();
+            src.request(CentralCspConstants.MAX_RESPONSE_BYTES);
+            okio.Buffer head = src.getBuffer().clone();
+            long n = Math.min(head.size(), CentralCspConstants.MAX_RESPONSE_BYTES);
+            byte[] bytes = head.readByteArray(n);
             int len = Math.min(bytes.length, 200);
             return new String(bytes, 0, len, StandardCharsets.UTF_8)
                     .replaceAll("[\\r\\n]", " ");
         } catch (Exception e) {
             return "";
+        }
+    }
+
+    /**
+     * SEC-005: DNS pinning to eliminate the rebinding TOCTOU window. Resolves the
+     * host once, filters out SSRF-forbidden addresses, and returns the remaining
+     * safe addresses to OkHttp; the same list is used by both connect-time
+     * resolution and the interceptor.
+     */
+    static final class SafeDns implements Dns {
+        @Override
+        public List<InetAddress> lookup(String hostname) throws UnknownHostException {
+            try {
+                return SsrfGuard.safeResolve(hostname);
+            } catch (SsrfGuard.SsrfBlockedException e) {
+                UnknownHostException up = new UnknownHostException("ssrf_blocked:" + e.getReason());
+                up.initCause(e);
+                throw up;
+            }
         }
     }
 
