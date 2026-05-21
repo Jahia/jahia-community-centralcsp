@@ -2,3 +2,4 @@ target/
 node/
 node_modules/
 build.log
+src/main/resources/javascript/apps/
