@@ -2,10 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
 import {Chip} from '@jahia/moonstone';
-import Check from '@jahia/moonstone/dist/icons/components/Check';
-import Cancel from '@jahia/moonstone/dist/icons/components/Cancel';
-import Warning from '@jahia/moonstone/dist/icons/components/Warning';
-import Minimize from '@jahia/moonstone/dist/icons/components/Minimize';
+import {Check, Cancel, Warning, Minimize} from '@jahia/moonstone/dist/icons';
 
 /*
  * ACCESSIBILITY.md §4.3 — role="status" carries the validation state for the
