@@ -310,7 +310,8 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
             <section className={styles.ccsp_section} aria-labelledby="ccsp-section-apiaccess">
                 <h3 id="ccsp-section-apiaccess">{t('section.apiAccess')}</h3>
 
-                {editingApiKey ? (
+                <div className={styles.ccsp_api_key_row}>
+                    {editingApiKey ? (
                     <Field label={t('label.apiKey')} id="ccsp-apiKey">
                         <Input
                             id="ccsp-apiKey"
@@ -375,10 +376,11 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                     </Field>
                 )}
 
-                <ValidationStatusPill
-                    status={apiKeyValidationStatus}
-                    id="ccsp-apiKey-validation"
-                />
+                    <ValidationStatusPill
+                        status={apiKeyValidationStatus}
+                        id="ccsp-apiKey-validation"
+                    />
+                </div>
 
                 {/* Workspace / Application cascade */}
                 <div className={styles.ccsp_field_row}>

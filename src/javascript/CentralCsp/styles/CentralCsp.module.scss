@@ -83,6 +83,22 @@
 
 /* Validation status pill — §4.3 styling delegated to Moonstone <Chip>. */
 
+/* API key + validation pill — pill sits to the right of the field, wraps
+ * below on narrow viewports. align-items: flex-end keeps the pill on the
+ * input row (label sits above). The 16px gap clears the input focus ring
+ * (2px outline + 2px offset). */
+.ccsp_api_key_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--spacing-medium, 16px);
+    margin-bottom: var(--spacing-small, 8px);
+}
+
+.ccsp_api_key_row > :first-child {
+    flex: 0 1 auto;
+}
+
 /* Channel status badge */
 .ccsp_badge {
     display: inline-flex;
