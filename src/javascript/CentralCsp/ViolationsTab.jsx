@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, EmptyData, Loader, Table} from '@jahia/moonstone';
+import {Banner, Button, EmptyData, Loader, Table} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {GET_CENTRALCSP_VIOLATIONS} from './gql/queries';
 import {useLiveRegions} from './components/LiveRegions';
@@ -130,16 +130,19 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 <h2 ref={panelHeadingRef} tabIndex={-1} className={styles.ccsp_page_header}>
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
-                <div role="alert">
+                <Banner
+                    role="alert"
+                    variant="danger"
+                    title={t('violations.loadFailed', {msg: t(mapGraphQLError(error).messageKey)})}
+                >
                     {/* SEC-014: do not echo raw GraphQL/Apollo error text. */}
-                    {t('violations.loadFailed', {msg: t(mapGraphQLError(error).messageKey)})}
                     <Button
                         type="button"
                         label={t('violations.retry')}
                         variant="secondary"
                         onClick={() => refetch()}
                     />
-                </div>
+                </Banner>
             </div>
         );
     }

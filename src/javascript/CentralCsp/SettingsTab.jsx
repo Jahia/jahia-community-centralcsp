@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Dropdown, Field, Input, Typography} from '@jahia/moonstone';
+import {Banner, Button, Dropdown, Field, Input, Typography} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {useCentralCspSettings} from './hooks/useCentralCspSettings';
 import {mapGraphQLError} from './hooks/useServerErrorMapping';
@@ -279,7 +279,15 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
 
     if (error) {
         // SEC-014: never echo raw Apollo error text into the DOM.
-        return <div role="alert">{t('errors.load.failed', {msg: t(mapGraphQLError(error).messageKey)})}</div>;
+        return (
+            <Banner
+                role="alert"
+                variant="danger"
+                title={t('errors.load.failed', {msg: t(mapGraphQLError(error).messageKey)})}
+            >
+                <></>
+            </Banner>
+        );
     }
 
     const apiKeyValidationStatus = (settings && settings.apiKeyValidationStatus) || 'UNVALIDATED';
