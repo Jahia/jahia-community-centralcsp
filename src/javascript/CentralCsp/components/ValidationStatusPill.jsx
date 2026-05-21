@@ -30,7 +30,7 @@ const STATE_TO_CLASS = {
 };
 
 export function ValidationStatusPill({status, id}) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const safeStatus = STATE_TO_KEY[status] ? status : 'UNVALIDATED';
     const cls = STATE_TO_CLASS[safeStatus];
 

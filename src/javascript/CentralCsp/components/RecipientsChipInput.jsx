@@ -30,7 +30,7 @@ export function RecipientsChipInput({
     error,
     onErrorChange
 }) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const {announcePolite, announceAssertive} = useLiveRegions();
     const [draft, setDraft] = useState('');
     const inputRef = useRef(null);

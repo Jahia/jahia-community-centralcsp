@@ -29,7 +29,7 @@ export function SecretField({
     error,
     required
 }) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const [editing, setEditing] = useState(!hasValue);
     const inputRef = useRef(null);
     const justReplacedRef = useRef(false);

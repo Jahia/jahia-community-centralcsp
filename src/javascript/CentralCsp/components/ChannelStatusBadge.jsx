@@ -26,7 +26,7 @@ const STATE_TO_CLASS = {
 };
 
 export function ChannelStatusBadge({status, lastDeliveryAt}) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const safe = STATE_TO_KEY[status] ? status : 'NEVER_RUN';
 
     return (

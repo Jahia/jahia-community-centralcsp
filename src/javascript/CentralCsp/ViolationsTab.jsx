@@ -16,7 +16,7 @@ import {mapGraphQLError} from './hooks/useServerErrorMapping';
  * §6.1 last rule: URLs render as plain text — never dangerouslySetInnerHTML.
  */
 export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationId, onGoToSettings}) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const {announcePolite} = useLiveRegions();
     const [rows, setRows] = useState([]);
     const [cursor, setCursor] = useState(null);

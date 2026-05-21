@@ -50,7 +50,7 @@ const TABS = [
 ];
 
 function CentralCspRoute(props) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const siteKey =
         (props.match && props.match.params && props.match.params.siteKey) ||
         (typeof window !== 'undefined' && window.contextJsParameters && window.contextJsParameters.siteKey);

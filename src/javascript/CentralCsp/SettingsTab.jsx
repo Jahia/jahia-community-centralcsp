@@ -45,7 +45,7 @@ function describeCron(expr, t) {
 }
 
 export function SettingsTab({siteKey, panelHeadingRef}) {
-    const {t} = useTranslation('centralcsp');
+    const {t} = useTranslation('jahia-community-centralcsp');
     const {announcePolite, announceAssertive} = useLiveRegions();
     const {settings, loading, error, saving, update, refetch} = useCentralCspSettings(siteKey);
 
