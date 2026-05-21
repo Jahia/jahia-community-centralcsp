@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button} from '@jahia/moonstone';
+import {Button, EmptyData, Loader, Table} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {GET_CENTRALCSP_VIOLATIONS} from './gql/queries';
 import {useLiveRegions} from './components/LiveRegions';
@@ -92,8 +92,13 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
                 <div role="region" aria-labelledby="ccsp-empty-heading" className={styles.ccsp_empty}>
-                    <h3 id="ccsp-empty-heading">{t('violations.empty.heading')}</h3>
-                    <p>{t('violations.empty.body')}</p>
+                    <h3 id="ccsp-empty-heading" className={styles.ccsp_sr_only}>
+                        {t('violations.empty.heading')}
+                    </h3>
+                    <EmptyData
+                        title={t('violations.empty.heading')}
+                        message={t('violations.empty.body')}
+                    />
                     <Button
                         type="button"
                         label={t('violations.empty.cta')}
@@ -111,7 +116,10 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 <h2 ref={panelHeadingRef} tabIndex={-1} className={styles.ccsp_page_header}>
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
-                <div role="status">{t('violations.loadingInitial')}</div>
+                <div role="status">
+                    <Loader/>
+                    <span className={styles.ccsp_sr_only}>{t('violations.loadingInitial')}</span>
+                </div>
             </div>
         );
     }
@@ -156,7 +164,7 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 {t('panel.violationsHeading', {siteKey})}
             </h2>
 
-            <table
+            <Table
                 aria-labelledby="ccsp-violations-caption"
                 aria-rowcount={rows.length + 1}
                 className={styles.ccsp_violations_table}
@@ -197,7 +205,7 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                         );
                     })}
                 </tbody>
-            </table>
+            </Table>
 
             {hasMore && (
                 <Button
