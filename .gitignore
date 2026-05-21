@@ -6,3 +6,6 @@ src/main/resources/javascript/apps/
 .idea/
 SECURITY-FIXES.md
 SECURITY-REVIEW.md
+ACCESSIBILITY.md
+BUILD-REPORT.md
+SPEC.md
