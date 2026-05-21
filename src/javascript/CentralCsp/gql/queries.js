@@ -104,8 +104,8 @@ export const UPDATE_CENTRALCSP_SETTINGS = gql`
 export const SEND_CENTRALCSP_TEST_DIGEST = gql`
     mutation SendCentralCspTestDigest($siteKey: String!, $channels: [String!]) {
         sendCentralCspTestDigest(siteKey: $siteKey, channels: $channels) {
-            triggered
-            perChannel {
+            success
+            channelStatuses {
                 name
                 enabled
                 lastDeliveryAt

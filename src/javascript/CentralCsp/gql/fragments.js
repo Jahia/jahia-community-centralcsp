@@ -6,9 +6,11 @@ export const SETTINGS_FIELDS = gql`
     fragment CentralCspSettingsFields on GqlCentralCspSettings {
         siteKey
         hasApiKey
-        apiKeyMask
+        # SEC-013: field is named apiKeyMasked on the backend (not apiKeyMask).
+        apiKeyMasked
         apiKeyValidationStatus
         workspaceId
+        workspaceName
         applicationId
         applicationName
         digestEnabled
@@ -16,7 +18,8 @@ export const SETTINGS_FIELDS = gql`
         digestRecipients
         effectiveRecipients
         webhookEnabled
-        webhookUrl
+        # SEC-006: backend exposes only the masked URL; the raw webhookUrl is
+        # never returned to the browser. Use webhookUrlMask everywhere.
         webhookUrlMask
         hasWebhookSecret
         slackEnabled

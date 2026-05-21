@@ -14,6 +14,7 @@
     "webhookUrl": "Webhook URL",
     "webhookSecret": "Webhook secret",
     "replaceWebhookSecret": "Replace webhook secret",
+    "replaceWebhookUrl": "Replace webhook URL",
     "slackEnabled": "Enable Slack",
     "slackWebhookUrl": "Slack Incoming Webhook URL",
     "save": "Save",
@@ -87,6 +88,9 @@
   "apiKey": {
     "replaceAnnounce": "Editing API key. Type a new value and save.",
     "replacedAnnounce": "API key updated."
+  },
+  "webhookUrl": {
+    "replaceAnnounce": "Editing webhook URL. Type a new value and save."
   },
   "digest": {
     "enabledAnnounce": "Digest enabled.",

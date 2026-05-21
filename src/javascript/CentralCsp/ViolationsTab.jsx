@@ -6,6 +6,7 @@ import {Button} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {GET_CENTRALCSP_VIOLATIONS} from './gql/queries';
 import {useLiveRegions} from './components/LiveRegions';
+import {mapGraphQLError} from './hooks/useServerErrorMapping';
 
 /*
  * ACCESSIBILITY.md §6 — semantic <table>, visually-hidden <caption>,
@@ -73,7 +74,9 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                 announcePolite(t('violations.endOfList'));
             }
         } catch (err) {
-            announcePolite(t('violations.loadFailed', {msg: err.message}));
+            // SEC-014: never surface raw err.message; use the controlled error map.
+            const mapped = mapGraphQLError(err);
+            announcePolite(t('violations.loadFailed', {msg: t(mapped.messageKey)}));
         }
     };
 
@@ -120,7 +123,8 @@ export function ViolationsTab({siteKey, panelHeadingRef, hasApiKey, applicationI
                     {t('panel.violationsHeading', {siteKey})}
                 </h2>
                 <div role="alert">
-                    {t('violations.loadFailed', {msg: error.message})}
+                    {/* SEC-014: do not echo raw GraphQL/Apollo error text. */}
+                    {t('violations.loadFailed', {msg: t(mapGraphQLError(error).messageKey)})}
                     <Button
                         type="button"
                         label={t('violations.retry')}

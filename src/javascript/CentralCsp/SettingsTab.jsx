@@ -60,6 +60,10 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     const [digestRecipients, setDigestRecipients] = useState([]);
     const [webhookEnabled, setWebhookEnabled] = useState(false);
     const [webhookUrl, setWebhookUrl] = useState('');
+    // SEC-006: track whether a webhook URL is set server-side without ever
+    // receiving the raw URL in the browser. The user must re-enter the URL
+    // to change it (mirrors the secret pattern).
+    const [editingWebhookUrl, setEditingWebhookUrl] = useState(false);
     const [webhookSecret, setWebhookSecret] = useState('');
     const [slackEnabled, setSlackEnabled] = useState(false);
     const [slackWebhookUrl, setSlackWebhookUrl] = useState('');
@@ -100,7 +104,10 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
         setDigestCronExpression(settings.digestCronExpression || '0 0 8 * * ?');
         setDigestRecipients(settings.digestRecipients || []);
         setWebhookEnabled(Boolean(settings.webhookEnabled));
-        setWebhookUrl(settings.webhookUrl || '');
+        // SEC-006: never repopulate the raw webhook URL — the server only exposes the mask.
+        // The form starts in "set" mode if a URL is configured; user must click Replace to edit.
+        setWebhookUrl('');
+        setEditingWebhookUrl(!settings.webhookUrlMask);
         setWebhookSecret('');
         setSlackEnabled(Boolean(settings.slackEnabled));
         setSlackWebhookUrl('');
@@ -181,7 +188,8 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                 digestCronExpression,
                 digestRecipients,
                 webhookEnabled,
-                webhookUrl,
+                // SEC-006: only send URL when the user actually typed one (Replace flow).
+                webhookUrl: editingWebhookUrl ? webhookUrl : null,
                 webhookSecret: webhookSecret || null,
                 slackEnabled,
                 slackWebhookUrl: slackWebhookUrl || null
@@ -230,14 +238,16 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     const handleSendTest = async (channels = null) => {
         try {
             const result = await sendTest({variables: {siteKey, channels}});
-            const triggered = result.data && result.data.sendCentralCspTestDigest && result.data.sendCentralCspTestDigest.triggered;
-            if (triggered) {
+            const success = result.data && result.data.sendCentralCspTestDigest && result.data.sendCentralCspTestDigest.success;
+            if (success) {
                 announcePolite(t('success.testDigestSent'));
             } else {
                 announceAssertive(t('errors.testDigest.notTriggered'));
             }
         } catch (err) {
-            announceAssertive(t('errors.testDigest.failed', {msg: err.message}));
+            // SEC-014: never surface raw err.message; map via the same controlled table.
+            const mapped = mapGraphQLError(err);
+            announceAssertive(t('errors.testDigest.failed', {msg: t(mapped.messageKey)}));
         }
     };
 
@@ -246,7 +256,9 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
             await resetCursor({variables: {siteKey}});
             announcePolite(t('success.cursorReset'));
         } catch (err) {
-            announceAssertive(t('errors.cursorReset.failed', {msg: err.message}));
+            // SEC-014: never surface raw err.message.
+            const mapped = mapGraphQLError(err);
+            announceAssertive(t('errors.cursorReset.failed', {msg: t(mapped.messageKey)}));
         }
     };
 
@@ -266,7 +278,8 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
     }
 
     if (error) {
-        return <div role="alert">{t('errors.load.failed', {msg: error.message})}</div>;
+        // SEC-014: never echo raw Apollo error text into the DOM.
+        return <div role="alert">{t('errors.load.failed', {msg: t(mapGraphQLError(error).messageKey)})}</div>;
     }
 
     const apiKeyValidationStatus = (settings && settings.apiKeyValidationStatus) || 'UNVALIDATED';
@@ -318,8 +331,8 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                     <Field label={t('label.apiKey')} id="ccsp-apiKey-display">
                         <div className={styles.ccsp_secret_set}>
                             <span id="ccsp-apiKey-display" className={styles.ccsp_secret_mask}>
-                                {settings && settings.apiKeyMask
-                                    ? settings.apiKeyMask
+                                {settings && settings.apiKeyMasked
+                                    ? settings.apiKeyMasked
                                     : t('label.secretSet')}
                             </span>
                             <Button
@@ -516,35 +529,65 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                         </label>
                     }
                 >
-                    <Field label={t('label.webhookUrl')} id="ccsp-webhookUrl">
-                        <Input
-                            id="ccsp-webhookUrl"
-                            type="url"
-                            inputMode="url"
-                            autoComplete="off"
-                            value={webhookUrl}
-                            placeholder="https://example.com/webhook"
-                            aria-invalid={errors.webhookUrl ? 'true' : undefined}
-                            aria-describedby={[
-                                'ccsp-webhookUrl-hint',
-                                errors.webhookUrl ? 'ccsp-webhookUrl-error' : null
-                            ].filter(Boolean).join(' ')}
-                            onChange={e => {
-                                setWebhookUrl(e.target.value);
-                                if (errors.webhookUrl) {
-                                    setErrors(prev => ({...prev, webhookUrl: null}));
-                                }
-                            }}
-                        />
-                        <span id="ccsp-webhookUrl-hint" className={styles.ccsp_hint}>
-                            {t('hint.webhookUrl')}
-                        </span>
-                        {errors.webhookUrl && (
-                            <span id="ccsp-webhookUrl-error" className={styles.ccsp_error_msg}>
-                                {errors.webhookUrl}
+                    {/* SEC-006: webhook URL never re-populated from server; show masked value
+                        + Replace button (mirrors the API key / secret pattern). */}
+                    {editingWebhookUrl ? (
+                        <Field label={t('label.webhookUrl')} id="ccsp-webhookUrl">
+                            <Input
+                                id="ccsp-webhookUrl"
+                                type="url"
+                                inputMode="url"
+                                autoComplete="off"
+                                value={webhookUrl}
+                                placeholder="https://example.com/webhook"
+                                aria-invalid={errors.webhookUrl ? 'true' : undefined}
+                                aria-describedby={[
+                                    'ccsp-webhookUrl-hint',
+                                    errors.webhookUrl ? 'ccsp-webhookUrl-error' : null
+                                ].filter(Boolean).join(' ')}
+                                onChange={e => {
+                                    setWebhookUrl(e.target.value);
+                                    if (errors.webhookUrl) {
+                                        setErrors(prev => ({...prev, webhookUrl: null}));
+                                    }
+                                }}
+                            />
+                            <span id="ccsp-webhookUrl-hint" className={styles.ccsp_hint}>
+                                {t('hint.webhookUrl')}
                             </span>
-                        )}
-                    </Field>
+                            {errors.webhookUrl && (
+                                <span id="ccsp-webhookUrl-error" className={styles.ccsp_error_msg}>
+                                    {errors.webhookUrl}
+                                </span>
+                            )}
+                        </Field>
+                    ) : (
+                        <Field label={t('label.webhookUrl')} id="ccsp-webhookUrl-display">
+                            <div className={styles.ccsp_secret_set}>
+                                <span id="ccsp-webhookUrl-display" className={styles.ccsp_secret_mask}>
+                                    {settings && settings.webhookUrlMask
+                                        ? settings.webhookUrlMask
+                                        : t('label.secretSet')}
+                                </span>
+                                <Button
+                                    type="button"
+                                    label={t('label.replaceWebhookUrl')}
+                                    variant="secondary"
+                                    size="small"
+                                    onClick={() => {
+                                        setEditingWebhookUrl(true);
+                                        setTimeout(() => {
+                                            const el = document.getElementById('ccsp-webhookUrl');
+                                            if (el) {
+                                                el.focus();
+                                            }
+                                        }, 0);
+                                        announcePolite(t('webhookUrl.replaceAnnounce'));
+                                    }}
+                                />
+                            </div>
+                        </Field>
+                    )}
 
                     <SecretField
                         id="ccsp-webhookSecret"
