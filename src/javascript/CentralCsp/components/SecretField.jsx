@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
-import {Button, Field, Input} from '@jahia/moonstone';
+import {Button, Field, Input, Typography} from '@jahia/moonstone';
 import styles from '../styles/CentralCsp.module.scss';
 
 /*
@@ -57,9 +57,14 @@ export function SecretField({
             <div className={styles.ccsp_secret_field}>
                 <Field label={label} id={`${id}-display`}>
                     <div className={styles.ccsp_secret_set}>
-                        <span id={`${id}-display`} className={styles.ccsp_secret_mask}>
+                        <Typography
+                            component="span"
+                            variant="caption"
+                            id={`${id}-display`}
+                            className={styles.ccsp_secret_mask}
+                        >
                             {mask || t('label.secretSet')}
-                        </span>
+                        </Typography>
                         <Button
                             type="button"
                             label={t('label.replace')}
@@ -82,7 +87,9 @@ export function SecretField({
                     </div>
                 </Field>
                 {hint && (
-                    <span id={hintId} className={styles.ccsp_hint}>{hint}</span>
+                    <Typography component="span" variant="caption" id={hintId} className={styles.ccsp_hint}>
+                        {hint}
+                    </Typography>
                 )}
             </div>
         );
@@ -105,10 +112,14 @@ export function SecretField({
                 />
             </Field>
             {hint && (
-                <span id={hintId} className={styles.ccsp_hint}>{hint}</span>
+                <Typography component="span" variant="caption" id={hintId} className={styles.ccsp_hint}>
+                    {hint}
+                </Typography>
             )}
             {error && (
-                <span id={errorId} className={styles.ccsp_error_msg}>{error}</span>
+                <Typography component="span" variant="caption" id={errorId} className={styles.ccsp_error_msg}>
+                    {error}
+                </Typography>
             )}
         </div>
     );

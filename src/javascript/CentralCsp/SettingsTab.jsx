@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Dropdown, Field, Input} from '@jahia/moonstone';
+import {Button, Dropdown, Field, Input, Typography} from '@jahia/moonstone';
 import styles from './styles/CentralCsp.module.scss';
 import {useCentralCspSettings} from './hooks/useCentralCspSettings';
 import {mapGraphQLError} from './hooks/useServerErrorMapping';
@@ -294,7 +294,9 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                 {t('panel.settingsHeading', {siteKey})}
             </h2>
 
-            <p className={styles.ccsp_intro}>{t('panel.settingsIntro')}</p>
+            <Typography component="p" variant="body" className={styles.ccsp_intro}>
+                {t('panel.settingsIntro')}
+            </Typography>
 
             {/* API access section */}
             <section className={styles.ccsp_section} aria-labelledby="ccsp-section-apiaccess">
@@ -322,19 +324,29 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                             }}
                         />
                         {errors.apiKey && (
-                            <span id="ccsp-apiKey-error" className={styles.ccsp_error_msg}>
+                            <Typography
+                                component="span"
+                                variant="caption"
+                                id="ccsp-apiKey-error"
+                                className={styles.ccsp_error_msg}
+                            >
                                 {errors.apiKey}
-                            </span>
+                            </Typography>
                         )}
                     </Field>
                 ) : (
                     <Field label={t('label.apiKey')} id="ccsp-apiKey-display">
                         <div className={styles.ccsp_secret_set}>
-                            <span id="ccsp-apiKey-display" className={styles.ccsp_secret_mask}>
+                            <Typography
+                                component="span"
+                                variant="caption"
+                                id="ccsp-apiKey-display"
+                                className={styles.ccsp_secret_mask}
+                            >
                                 {settings && settings.apiKeyMasked
                                     ? settings.apiKeyMasked
                                     : t('label.secretSet')}
-                            </span>
+                            </Typography>
                             <Button
                                 type="button"
                                 label={t('label.replaceApiKey')}
@@ -383,9 +395,14 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                             }}
                         />
                         {!hasValidKey && (
-                            <span id="ccsp-workspace-hint" className={styles.ccsp_hint}>
+                            <Typography
+                                component="span"
+                                variant="caption"
+                                id="ccsp-workspace-hint"
+                                className={styles.ccsp_hint}
+                            >
                                 {t('hint.saveValidApiKeyFirst')}
-                            </span>
+                            </Typography>
                         )}
                     </Field>
 
@@ -447,17 +464,24 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                         }}
                     />
                     {/* §4.5 — hint lives in aria-live=polite, throttled ≥500ms */}
-                    <span
+                    <Typography
+                        component="span"
+                        variant="caption"
                         id="ccsp-cron-hint"
                         aria-live="polite"
                         className={styles.ccsp_hint}
                     >
                         {cronHint}
-                    </span>
+                    </Typography>
                     {errors.cron && (
-                        <span id="ccsp-cron-error" className={styles.ccsp_error_msg}>
+                        <Typography
+                            component="span"
+                            variant="caption"
+                            id="ccsp-cron-error"
+                            className={styles.ccsp_error_msg}
+                        >
                             {errors.cron}
-                        </span>
+                        </Typography>
                     )}
                 </Field>
             </section>
@@ -552,23 +576,38 @@ export function SettingsTab({siteKey, panelHeadingRef}) {
                                     }
                                 }}
                             />
-                            <span id="ccsp-webhookUrl-hint" className={styles.ccsp_hint}>
+                            <Typography
+                                component="span"
+                                variant="caption"
+                                id="ccsp-webhookUrl-hint"
+                                className={styles.ccsp_hint}
+                            >
                                 {t('hint.webhookUrl')}
-                            </span>
+                            </Typography>
                             {errors.webhookUrl && (
-                                <span id="ccsp-webhookUrl-error" className={styles.ccsp_error_msg}>
+                                <Typography
+                                    component="span"
+                                    variant="caption"
+                                    id="ccsp-webhookUrl-error"
+                                    className={styles.ccsp_error_msg}
+                                >
                                     {errors.webhookUrl}
-                                </span>
+                                </Typography>
                             )}
                         </Field>
                     ) : (
                         <Field label={t('label.webhookUrl')} id="ccsp-webhookUrl-display">
                             <div className={styles.ccsp_secret_set}>
-                                <span id="ccsp-webhookUrl-display" className={styles.ccsp_secret_mask}>
+                                <Typography
+                                    component="span"
+                                    variant="caption"
+                                    id="ccsp-webhookUrl-display"
+                                    className={styles.ccsp_secret_mask}
+                                >
                                     {settings && settings.webhookUrlMask
                                         ? settings.webhookUrlMask
                                         : t('label.secretSet')}
-                                </span>
+                                </Typography>
                                 <Button
                                     type="button"
                                     label={t('label.replaceWebhookUrl')}

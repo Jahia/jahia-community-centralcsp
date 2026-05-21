@@ -1,6 +1,7 @@
 import React, {useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
+import {Typography} from '@jahia/moonstone';
 import styles from '../styles/CentralCsp.module.scss';
 import {useLiveRegions} from './LiveRegions';
 
@@ -193,10 +194,14 @@ export function RecipientsChipInput({
                 onBlur={handleInputBlur}
             />
             {value.length === 0 && fallbackHint && (
-                <span id={hintId} className={styles.ccsp_hint}>{fallbackHint}</span>
+                <Typography component="span" variant="caption" id={hintId} className={styles.ccsp_hint}>
+                    {fallbackHint}
+                </Typography>
             )}
             {error && (
-                <span id={errorId} className={styles.ccsp_error_msg}>{error}</span>
+                <Typography component="span" variant="caption" id={errorId} className={styles.ccsp_error_msg}>
+                    {error}
+                </Typography>
             )}
         </div>
     );
